@@ -121,7 +121,7 @@
     "boxNo": "S26072900317",
     "itemCode": "10-26509-000",
     "itemName": "ARM ｱｰﾑ",
-    "qty": 210,
+    "qty": 30,
     "tray": 2,
     "note": "#REF!"
   },
@@ -130,7 +130,7 @@
     "boxNo": "S26072900331",
     "itemCode": "10-29799-110",
     "itemName": "BLOCK ﾌﾞﾛｯｸ",
-    "qty": 18,
+    "qty": "-",
     "tray": 2,
     "note": "#REF!"
   },
@@ -757,15 +757,6 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900134",
-    "itemCode": "10-29534-000",
-    "itemName": "HN90N7DG NOSE HN-90N7(D)-G ﾉｰｽﾞ",
-    "qty": 14,
-    "tray": 4,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26072900135",
     "itemCode": "10-22010-000",
     "itemName": "STITCH CAM HOLDER (SR) 度山ﾀﾞﾎﾞ押ｴ金(SR) (HWC1080MC)",
@@ -829,91 +820,10 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26073000076",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 4,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073000077",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 4,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073000078",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 4,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073000079",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 4,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073000080",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 4,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073000081",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 4,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073000082",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 4,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26072900137",
     "itemCode": "10-23524-000",
     "itemName": "PRESSER FOOT 押エ足",
     "qty": 12,
-    "tray": 5,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900138",
-    "itemCode": "10-25626-000",
-    "itemName": "TA-511/938T NOSE TA-511/938Tﾉｰｽﾞ (TA14579)",
-    "qty": 10,
-    "tray": 5,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900139",
-    "itemCode": "10-25626-000",
-    "itemName": "TA-511/938T NOSE TA-511/938Tﾉｰｽﾞ (TA14579)",
-    "qty": 10,
     "tray": 5,
     "note": "#REF!"
   },
@@ -1027,51 +937,6 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900257",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 5,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900258",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 5,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900259",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 5,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900260",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 5,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900261",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 13,
-    "tray": 5,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26072900262",
     "itemCode": "10-24025-100",
     "itemName": "STOPPER R LCD ｽﾄｯﾊﾟｰR,LCD (683-0033-20)",
@@ -1147,7 +1012,7 @@
     "boxNo": "S26072900284",
     "itemCode": "10-11645-000",
     "itemName": "ARM 分注ｱｰﾑ　(MLUM2-13-024-04)",
-    "qty": 26,
+    "qty": 12,
     "tray": 5,
     "note": "#REF!"
   },
@@ -1396,78 +1261,6 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900216",
-    "itemCode": "10-30280-000",
-    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
-    "qty": 48,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900217",
-    "itemCode": "10-30280-000",
-    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
-    "qty": 48,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900218",
-    "itemCode": "10-30280-000",
-    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
-    "qty": 48,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900219",
-    "itemCode": "10-30280-000",
-    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
-    "qty": 48,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900220",
-    "itemCode": "10-30280-000",
-    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
-    "qty": 48,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900221",
-    "itemCode": "10-30280-000",
-    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
-    "qty": 48,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900222",
-    "itemCode": "10-30280-000",
-    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
-    "qty": 48,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900223",
-    "itemCode": "10-30280-000",
-    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
-    "qty": 48,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26072900314",
     "itemCode": "10-28051-000",
     "itemName": "H Folk (2756 4681 1000) H Folk (2756 4681 1000)",
@@ -1523,33 +1316,6 @@
   {
     "type": "SEA",
     "boxNo": "S26072900295",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900296",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900297",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 6,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900298",
     "itemCode": "10-12057-000",
     "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
     "qty": 24,
@@ -1914,69 +1680,6 @@
     "itemName": "BLOCK,ARM WATER(5003-500268-13) BLOCK,ARM WATER(5003-500268-13)",
     "qty": 15,
     "tray": 7,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900299",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 8,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900300",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 8,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900301",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 8,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900302",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 8,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900303",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 8,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900304",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 24,
-    "tray": 8,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900305",
-    "itemCode": "10-12057-000",
-    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
-    "qty": 18,
-    "tray": 8,
     "note": "#REF!"
   },
   {
@@ -2386,42 +2089,6 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900043",
-    "itemCode": "10-07467-000",
-    "itemName": "COVER MPQL50N-F2ｶﾊﾞｿｻﾞｲ",
-    "qty": 33,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900044",
-    "itemCode": "10-07467-000",
-    "itemName": "COVER MPQL50N-F2ｶﾊﾞｿｻﾞｲ",
-    "qty": 33,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900045",
-    "itemCode": "10-07467-000",
-    "itemName": "COVER MPQL50N-F2ｶﾊﾞｿｻﾞｲ",
-    "qty": 23,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900065",
-    "itemCode": "10-29690-000",
-    "itemName": "H-MT H-MT",
-    "qty": 300,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26072900067",
     "itemCode": "10-29910-000",
     "itemName": "CLAMP ARM FOR FRAME JIG 枠治具用ｸﾗﾝﾌﾟｱｰﾑ",
@@ -2642,78 +2309,6 @@
     "itemCode": "10-29108-000",
     "itemName": "SHAFT CUTTER ｼｬﾌﾄｶｯﾀｰ(J1305-03010-00)",
     "qty": 60,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900097",
-    "itemCode": "10-27219-000",
-    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
-    "qty": 60,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900098",
-    "itemCode": "10-27219-000",
-    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
-    "qty": 60,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900099",
-    "itemCode": "10-27219-000",
-    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
-    "qty": 60,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900100",
-    "itemCode": "10-27219-000",
-    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
-    "qty": 60,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900101",
-    "itemCode": "10-27219-000",
-    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
-    "qty": 60,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900102",
-    "itemCode": "10-27219-000",
-    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
-    "qty": 60,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900103",
-    "itemCode": "10-27219-000",
-    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
-    "qty": 60,
-    "tray": 10,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900104",
-    "itemCode": "10-27219-000",
-    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
-    "qty": 20,
     "tray": 10,
     "note": "#REF!"
   },
@@ -3115,33 +2710,6 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900177",
-    "itemCode": "10-28807-000",
-    "itemName": "SLEEVE A ｽﾘｰﾌﾞA(RB13135)",
-    "qty": 80,
-    "tray": 11,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900178",
-    "itemCode": "10-28807-000",
-    "itemName": "SLEEVE A ｽﾘｰﾌﾞA(RB13135)",
-    "qty": 80,
-    "tray": 11,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900179",
-    "itemCode": "10-28807-000",
-    "itemName": "SLEEVE A ｽﾘｰﾌﾞA(RB13135)",
-    "qty": 60,
-    "tray": 11,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26072900269",
     "itemCode": "10-06657-100",
     "itemName": "JOINT A ｼﾞｮｲﾝﾄA",
@@ -3163,16 +2731,7 @@
     "boxNo": "S26072900271",
     "itemCode": "10-06657-100",
     "itemName": "JOINT A ｼﾞｮｲﾝﾄA",
-    "qty": 85,
-    "tray": 11,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900272",
-    "itemCode": "10-06657-100",
-    "itemName": "JOINT A ｼﾞｮｲﾝﾄA",
-    "qty": 5,
+    "qty": 30,
     "tray": 11,
     "note": "#REF!"
   },
@@ -3772,24 +3331,6 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26073000072",
-    "itemCode": "10-29108-000",
-    "itemName": "SHAFT CUTTER ｼｬﾌﾄｶｯﾀｰ(J1305-03010-00)",
-    "qty": 240,
-    "tray": 13,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073000073",
-    "itemCode": "10-29108-000",
-    "itemName": "SHAFT CUTTER ｼｬﾌﾄｶｯﾀｰ(J1305-03010-00)",
-    "qty": 60,
-    "tray": 13,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26073000093",
     "itemCode": "10-29912-000",
     "itemName": "CYCLONE FILTER (CONE PART) ｻｲｸﾛﾝﾌｨﾙﾀｰ(ｺｰﾝ部)",
@@ -3874,7 +3415,7 @@
     "boxNo": "S26073000102",
     "itemCode": "10-29912-000",
     "itemName": "CYCLONE FILTER (CONE PART) ｻｲｸﾛﾝﾌｨﾙﾀｰ(ｺｰﾝ部)",
-    "qty": 2,
+    "qty": 1,
     "tray": 13,
     "note": "#REF!"
   },
@@ -4045,7 +3586,7 @@
     "boxNo": "S26073100066",
     "itemCode": "10-20596-000",
     "itemName": "GR HOLDER GRﾎﾙﾀﾞｰ (FM074-201)",
-    "qty": 28,
+    "qty": 31,
     "tray": 15,
     "note": "#REF!"
   },
@@ -4630,7 +4171,7 @@
     "boxNo": "S26073100039",
     "itemCode": "10-23634-000",
     "itemName": "BLOCK BLOCK (N210196451AA)",
-    "qty": 21,
+    "qty": 30,
     "tray": 17,
     "note": "#REF!"
   },
@@ -4720,7 +4261,7 @@
     "boxNo": "S26073100052",
     "itemCode": "10-21460-000",
     "itemName": "BEARING BRACKET ﾍﾞｱﾘﾝｸﾞﾌﾞﾗｹｯﾄ　　　SSA-A-03F-L",
-    "qty": 75,
+    "qty": 77,
     "tray": 17,
     "note": "#REF!"
   },
@@ -4933,96 +4474,6 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26073100110",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100111",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100112",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100113",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100114",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100115",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100116",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100117",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100118",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 15,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073100119",
-    "itemCode": "10-21478-100",
-    "itemName": "HOOK フック完成図",
-    "qty": 10,
-    "tray": 18,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26073100120",
     "itemCode": "10-06279-200",
     "itemName": "HOLDER ﾎﾙﾀﾞｰ（7646002303/CA10337P00)",
@@ -5107,7 +4558,7 @@
     "boxNo": "S26073100143",
     "itemCode": "10-10337-100",
     "itemName": "LEVER1 ﾚﾊﾞｰ1　ZQ-2017-A",
-    "qty": 110,
+    "qty": 112,
     "tray": 19,
     "note": "#REF!"
   },
@@ -5161,7 +4612,7 @@
     "boxNo": "S26073100152",
     "itemCode": "10-21001-000",
     "itemName": "GRIPPER NAIL OUT1 ｸﾞﾘｯﾊﾟﾂﾒ-OUT1(t=17) 2M07836",
-    "qty": 91,
+    "qty": 92,
     "tray": 19,
     "note": "#REF!"
   },
@@ -5386,7 +4837,7 @@
     "boxNo": "S26073100177",
     "itemCode": "10-20890-000",
     "itemName": "GRIPPER NAIL OUT-1 グリッパツメOUT-1",
-    "qty": 61,
+    "qty": 69,
     "tray": 19,
     "note": "#REF!"
   },
@@ -5701,7 +5152,7 @@
     "boxNo": "S26073100011",
     "itemCode": "10-22924-000",
     "itemName": "BLOCK ﾌﾞﾛｯｸ(2K687-518-4)　",
-    "qty": 11,
+    "qty": 13,
     "tray": 21,
     "note": "#REF!"
   },
@@ -5791,7 +5242,7 @@
     "boxNo": "S26073100065",
     "itemCode": "10-20240-000",
     "itemName": "NAIL R 植付爪(R) (LPRH6-24213(2)",
-    "qty": 28,
+    "qty": 26,
     "tray": 21,
     "note": "#REF!"
   },
@@ -5800,7 +5251,7 @@
     "boxNo": "S26073100078",
     "itemCode": "10-10385-000",
     "itemName": "HOOK2 HOOK2　ZT13-A8111-A",
-    "qty": 146,
+    "qty": 145,
     "tray": 21,
     "note": "#REF!"
   },
@@ -5890,7 +5341,7 @@
     "boxNo": "S26073100127",
     "itemCode": "10-02621-100",
     "itemName": "CYLINDER FITTINGS Yﾅｯｸﾙ (D4-252285)",
-    "qty": 70,
+    "qty": 71,
     "tray": 21,
     "note": "#REF!"
   },
@@ -6099,6 +5550,564 @@
     "itemName": "PRESSING CC08M 押ｴ金 (CC08M)",
     "qty": 523,
     "tray": 21,
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100237",
+    "itemCode": "10-23634-000",
+    "itemName": "BLOCK BLOCK (N210196451AA)",
+    "qty": 9,
+    "tray": 21,
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000076",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000077",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000078",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000079",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000080",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000081",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000082",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900138",
+    "itemCode": "10-25626-000",
+    "itemName": "TA-511/938T NOSE TA-511/938Tﾉｰｽﾞ (TA14579)",
+    "qty": 10,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900139",
+    "itemCode": "10-25626-000",
+    "itemName": "TA-511/938T NOSE TA-511/938Tﾉｰｽﾞ (TA14579)",
+    "qty": 10,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900257",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900258",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900259",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900260",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900261",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 13,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900216",
+    "itemCode": "10-30280-000",
+    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
+    "qty": 48,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900217",
+    "itemCode": "10-30280-000",
+    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
+    "qty": 48,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900218",
+    "itemCode": "10-30280-000",
+    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
+    "qty": 48,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900219",
+    "itemCode": "10-30280-000",
+    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
+    "qty": 48,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900220",
+    "itemCode": "10-30280-000",
+    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
+    "qty": 48,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900221",
+    "itemCode": "10-30280-000",
+    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
+    "qty": 48,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900222",
+    "itemCode": "10-30280-000",
+    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
+    "qty": 48,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900223",
+    "itemCode": "10-30280-000",
+    "itemName": "SL-W FLAP DOUBLE WRAP SL-W 羽根(ﾀﾞﾌﾞﾙﾗｯﾌﾟ用)",
+    "qty": 48,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900043",
+    "itemCode": "10-07467-000",
+    "itemName": "COVER MPQL50N-F2ｶﾊﾞｿｻﾞｲ",
+    "qty": 33,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900044",
+    "itemCode": "10-07467-000",
+    "itemName": "COVER MPQL50N-F2ｶﾊﾞｿｻﾞｲ",
+    "qty": 33,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900045",
+    "itemCode": "10-07467-000",
+    "itemName": "COVER MPQL50N-F2ｶﾊﾞｿｻﾞｲ",
+    "qty": 23,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900065",
+    "itemCode": "10-29690-000",
+    "itemName": "H-MT H-MT",
+    "qty": 300,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900097",
+    "itemCode": "10-27219-000",
+    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
+    "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900098",
+    "itemCode": "10-27219-000",
+    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
+    "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900099",
+    "itemCode": "10-27219-000",
+    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
+    "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900100",
+    "itemCode": "10-27219-000",
+    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
+    "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900101",
+    "itemCode": "10-27219-000",
+    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
+    "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900102",
+    "itemCode": "10-27219-000",
+    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
+    "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900103",
+    "itemCode": "10-27219-000",
+    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
+    "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900104",
+    "itemCode": "10-27219-000",
+    "itemName": "CASING ｹｰｼﾝｸﾞ(EA-01-22-1)",
+    "qty": 20,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900272",
+    "itemCode": "10-06657-100",
+    "itemName": "JOINT A ｼﾞｮｲﾝﾄA",
+    "qty": "-",
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000072",
+    "itemCode": "10-29108-000",
+    "itemName": "SHAFT CUTTER ｼｬﾌﾄｶｯﾀｰ(J1305-03010-00)",
+    "qty": 240,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000073",
+    "itemCode": "10-29108-000",
+    "itemName": "SHAFT CUTTER ｼｬﾌﾄｶｯﾀｰ(J1305-03010-00)",
+    "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100110",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100111",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100112",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100113",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100114",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100115",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100116",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100117",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100118",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 15,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073100119",
+    "itemCode": "10-21478-100",
+    "itemName": "HOOK フック完成図",
+    "qty": 10,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900134",
+    "itemCode": "10-29534-000",
+    "itemName": "HN90N7DG NOSE HN-90N7(D)-G ﾉｰｽﾞ",
+    "qty": 14,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900296",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900297",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900298",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900299",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900300",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900301",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900302",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900303",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900304",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 24,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900305",
+    "itemCode": "10-12057-000",
+    "itemName": "FINGER HOLDER YBM-640V ﾌｨﾝｶﾞｰﾎﾙﾀﾞｰ",
+    "qty": 18,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900177",
+    "itemCode": "10-28807-000",
+    "itemName": "SLEEVE A ｽﾘｰﾌﾞA(RB13135)",
+    "qty": 80,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900178",
+    "itemCode": "10-28807-000",
+    "itemName": "SLEEVE A ｽﾘｰﾌﾞA(RB13135)",
+    "qty": 80,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900179",
+    "itemCode": "10-28807-000",
+    "itemName": "SLEEVE A ｽﾘｰﾌﾞA(RB13135)",
+    "qty": 60,
+    "tray": "NO",
     "note": "#REF!"
   }
 ]
