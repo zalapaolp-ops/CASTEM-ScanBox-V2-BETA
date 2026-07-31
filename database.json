@@ -121,7 +121,7 @@
     "boxNo": "S26072900317",
     "itemCode": "10-26509-000",
     "itemName": "ARM ｱｰﾑ",
-    "qty": 30,
+    "qty": 210,
     "tray": 2,
     "note": "#REF!"
   },
@@ -130,7 +130,7 @@
     "boxNo": "S26072900331",
     "itemCode": "10-29799-110",
     "itemName": "BLOCK ﾌﾞﾛｯｸ",
-    "qty": "-",
+    "qty": 18,
     "tray": 2,
     "note": "#REF!"
   },
@@ -316,33 +316,6 @@
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900011",
-    "itemCode": "10-20989-000",
-    "itemName": "SLACK ADJUSTERING ASSEMBLY ｽﾗｯｸｱｼﾞｬｽﾀﾘﾝｸﾞ組立",
-    "qty": 7,
-    "tray": 3,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900012",
-    "itemCode": "10-20989-000",
-    "itemName": "SLACK ADJUSTERING ASSEMBLY ｽﾗｯｸｱｼﾞｬｽﾀﾘﾝｸﾞ組立",
-    "qty": 7,
-    "tray": 3,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900013",
-    "itemCode": "10-20989-000",
-    "itemName": "SLACK ADJUSTERING ASSEMBLY ｽﾗｯｸｱｼﾞｬｽﾀﾘﾝｸﾞ組立",
-    "qty": 6,
-    "tray": 3,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
     "boxNo": "S26072900016",
     "itemCode": "10-30032-000",
     "itemName": "PM200 HOLDER PM200用ﾎﾙﾀﾞ",
@@ -452,15 +425,6 @@
   {
     "type": "SEA",
     "boxNo": "S26072900028",
-    "itemCode": "10-30032-000",
-    "itemName": "PM200 HOLDER PM200用ﾎﾙﾀﾞ",
-    "qty": 70,
-    "tray": 3,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900029",
     "itemCode": "10-30032-000",
     "itemName": "PM200 HOLDER PM200用ﾎﾙﾀﾞ",
     "qty": 70,
@@ -2335,7 +2299,7 @@
     "boxNo": "S26073000023",
     "itemCode": "10-11108-000",
     "itemName": "CL12N4X8D HEAD CL12N4X8Dﾍｯﾄﾞｿｻﾞｲ　(T-850719)",
-    "qty": 39,
+    "qty": 20,
     "tray": 10,
     "note": "#REF!"
   },
@@ -2768,15 +2732,6 @@
     "itemCode": "10-10788-100",
     "itemName": "CAMSHAFT ｶﾑｼｬﾌﾄ (QLSWC100R-03)",
     "qty": 100,
-    "tray": 11,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26072900290",
-    "itemCode": "10-28288-000",
-    "itemName": "SPEX KNEE COUPLING IMPROVEMENT MAIN BODY 1130L継手本体(左）",
-    "qty": 111,
     "tray": 11,
     "note": "#REF!"
   },
@@ -3281,15 +3236,6 @@
     "itemCode": "10-28680-000",
     "itemName": "BLIND BRACKET SS KEY TYPE AFTER Blind Bracket SS Key(Type After)(H1880-00)",
     "qty": 2000,
-    "tray": 13,
-    "note": "#REF!"
-  },
-  {
-    "type": "SEA",
-    "boxNo": "S26073000026",
-    "itemCode": "10-28680-000",
-    "itemName": "BLIND BRACKET SS KEY TYPE AFTER Blind Bracket SS Key(Type After)(H1880-00)",
-    "qty": 400,
     "tray": 13,
     "note": "#REF!"
   },
@@ -6107,6 +6053,60 @@
     "itemCode": "10-28807-000",
     "itemName": "SLEEVE A ｽﾘｰﾌﾞA(RB13135)",
     "qty": 60,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900011",
+    "itemCode": "10-20989-000",
+    "itemName": "SLACK ADJUSTERING ASSEMBLY ｽﾗｯｸｱｼﾞｬｽﾀﾘﾝｸﾞ組立",
+    "qty": 7,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900012",
+    "itemCode": "10-20989-000",
+    "itemName": "SLACK ADJUSTERING ASSEMBLY ｽﾗｯｸｱｼﾞｬｽﾀﾘﾝｸﾞ組立",
+    "qty": 7,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900013",
+    "itemCode": "10-20989-000",
+    "itemName": "SLACK ADJUSTERING ASSEMBLY ｽﾗｯｸｱｼﾞｬｽﾀﾘﾝｸﾞ組立",
+    "qty": 6,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900029",
+    "itemCode": "10-30032-000",
+    "itemName": "PM200 HOLDER PM200用ﾎﾙﾀﾞ",
+    "qty": 70,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26072900290",
+    "itemCode": "10-28288-000",
+    "itemName": "SPEX KNEE COUPLING IMPROVEMENT MAIN BODY 1130L継手本体(左）",
+    "qty": 111,
+    "tray": "NO",
+    "note": "#REF!"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26073000026",
+    "itemCode": "10-28680-000",
+    "itemName": "BLIND BRACKET SS KEY TYPE AFTER Blind Bracket SS Key(Type After)(H1880-00)",
+    "qty": 400,
     "tray": "NO",
     "note": "#REF!"
   }
