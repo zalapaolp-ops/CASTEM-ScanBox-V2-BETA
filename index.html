@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js" crossorigin="anonymous"></script>
   <script src="scanlog.js"></script>
 
   <style>
@@ -375,8 +375,8 @@
     .cam-hint {
       position: absolute;
       bottom: 16px; left: 50%; transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.55);
+     
       color: white; padding: 8px 16px; border-radius: 100px;
       font-size: 12.5px; font-weight: 600; text-align: center; pointer-events: none;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -389,7 +389,7 @@
 
     .cam-close {
       position: absolute; top: 16px; right: 16px; border: none;
-      background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.5);
       color: white; width: 40px; height: 40px; border-radius: 50%;
       font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center;
       touch-action: manipulation;
@@ -398,7 +398,7 @@
     /* ✅ ตัวนับจำนวนที่สแกนสำเร็จระหว่างเซสชันกล้อง (ฟีดแบ็กว่าสแกนต่อเนื่องได้จริง) */
     .cam-counter {
       position: absolute; top: 16px; left: 16px;
-      background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.5);
       color: white; padding: 7px 14px; border-radius: 100px;
       font-size: 12.5px; font-weight: 700; display: none; align-items: center; gap: 6px;
     }
@@ -701,7 +701,6 @@
       let scanLocked = false;     // true ระหว่างที่ sheet เปิดอยู่ กันไม่ให้ยิง QR ซ้ำจนกว่าจะกด "สแกนต่อ"
       let currentTrack = null;    // เก็บ video track ปัจจุบันไว้ ให้สไลเดอร์ซูมมือเรียก applyConstraints ได้ตรงๆ
 
-      QrScanner.WORKER_PATH = "https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner-worker.min.js";
       // ℹ️ 1.4.2 คือเวอร์ชันล่าสุดที่ publish บน npm ณ ตอนนี้ (เช็คแล้วไม่มีเวอร์ชันใหม่กว่านี้)
 
       // =====================
@@ -722,8 +721,8 @@
         }
 
         const PROFILES = {
-          low:  { label: "Low-end",     fps: 8,  resolution: 220, cam: { idealW: 640,  idealH: 640,  maxW: 960,  maxH: 960  } },
-          mid:  { label: "Balanced",    fps: 15, resolution: 300, cam: { idealW: 960,  idealH: 960,  maxW: 1280, maxH: 1280 } },
+          low:  { label: "Low-end",     fps: 25, resolution: 320, cam: { idealW: 640,  idealH: 640,  maxW: 960,  maxH: 960  } },
+          mid:  { label: "Balanced",    fps: 25, resolution: 400, cam: { idealW: 960,  idealH: 960,  maxW: 1280, maxH: 1280 } },
           high: { label: "Performance", fps: 25, resolution: 400, cam: { idealW: 1280, idealH: 1280, maxW: 1920, maxH: 1920 } }
         };
 
@@ -852,7 +851,7 @@
         const trimmed = (boxNo || "").trim();
         if (!trimmed) {
           toast("กรุณาใส่ BOX_NO", "error");
-          scanLocked = false;
+          resumeCamera();
           return;
         }
         vibrate(15);
@@ -894,7 +893,7 @@
           const data = await res.json();
           if (myToken === searchToken) presentResult(data, boxNo);
         } catch (e) {
-          if (myToken === searchToken) { toast("เชื่อมต่อ DATABASE ไม่ได้", "error"); scanLocked = false; }
+          if (myToken === searchToken) { toast("เชื่อมต่อ DATABASE ไม่ได้", "error"); resumeCamera(); }
         } finally {
           clearTimeout(timer);
         }
@@ -1010,7 +1009,12 @@
       // กดสแกนกล่องต่อไป: ปิด sheet แล้วปลดล็อกให้กล้องอ่าน QR ถัดไปได้ทันที
       function resumeScanning() {
         closeScanSheet();
-        setTimeout(() => { scanLocked = false; }, 340); // รอ animation sheet ปิดก่อนค่อยรับสแกนใหม่ กันอ่านรหัสเดิมซ้ำ
+        setTimeout(resumeCamera, 340); // รอ animation sheet ปิดก่อนค่อยรับสแกนใหม่ กันอ่านรหัสเดิมซ้ำ
+      }
+
+      function resumeCamera() {
+        scanLocked = false;
+        if (qrScanner) document.getElementById("video").play().catch(() => {});
       }
 
       // กดย้อนกลับ: ปิด sheet + ปิดกล้อง + กลับหน้าแรก
@@ -1169,6 +1173,12 @@
 
       // คำนวณพื้นที่สแกนจริงให้ตรงกับกรอบสีขาว (.cam-frame) ที่เห็นบนจอ
       // แทนค่า default ของ qr-scanner ที่สแกนแค่กล่องสี่เหลี่ยมเล็กๆตรงกลาง (2/3 ของด้านที่สั้นกว่า)
+      // ใช้ออบเจกต์เดียวตลอด เพื่อให้อัปเดตค่าได้ทันทีเมื่อความละเอียดกล้องเปลี่ยน
+      const scanRegion = {};
+      document.getElementById("video").addEventListener("resize", () => {
+        if (qrScanner) calcScanRegionFromFrame(document.getElementById("video"));
+      });
+
       function calcScanRegionFromFrame(video) {
         const wrapEl = document.querySelector(".cam-wrap");
         const frameEl = document.querySelector(".cam-frame");
@@ -1195,7 +1205,7 @@
         const downScaledWidth = SCAN_PROFILE.resolution;
         const downScaledHeight = Math.max(1, Math.round(SCAN_PROFILE.resolution * (height / width)));
 
-        return { x, y, width, height, downScaledWidth, downScaledHeight };
+        return Object.assign(scanRegion, { x, y, width, height, downScaledWidth, downScaledHeight });
       }
 
       async function openCamera() {
@@ -1215,14 +1225,13 @@
             result => {
               if (scanLocked) return; // sheet เปิดอยู่ / กำลังประมวลผลรอบก่อนหน้า ไม่รับสแกนซ้ำ
               scanLocked = true;
+              video.pause(); // หยุดถอดรหัสระหว่างดูผล ลดภาระเครื่อง (กล้องยังเปิดอยู่)
               searchBox(result.data);
             },
             {
               onDecodeError: () => { },
               preferredCamera: "environment",
-              highlightScanRegion: true,
-              highlightCodeOutline: true,
-              calculateScanRegion: calcScanRegionFromFrame,
+                            calculateScanRegion: calcScanRegionFromFrame,
               maxScansPerSecond: SCAN_PROFILE.fps
             }
           );
