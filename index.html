@@ -398,7 +398,6 @@
     .history-list::-webkit-scrollbar { width: 5px; }
     .history-list::-webkit-scrollbar-track { background: transparent; }
     .history-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-
     .history-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: transform 0.15s; cursor: pointer; touch-action: manipulation; }
     .history-item:active { transform: scale(0.98); }
     .history-left { display: flex; align-items: center; gap: 12px; }
@@ -713,12 +712,79 @@
       }
 
       // =====================
+      // Central scan logging (Google Apps Script JSONP)
+      // =====================
+      function getScanDeviceId() {
+        let id = localStorage.getItem("castem_scan_device_id");
+        if (!id) {
+          id = "DEVICE-" + Date.now().toString(36).toUpperCase() + "-" +
+            Math.random().toString(36).slice(2, 8).toUpperCase();
+          localStorage.setItem("castem_scan_device_id", id);
+        }
+        return id;
+      }
+
+      function recordCentralScan(boxNo) {
+        const callbackName = "scanLogCallback_" + Date.now() + "_" +
+          Math.random().toString(36).slice(2, 8);
+        const script = document.createElement("script");
+        let done = false;
+
+        const timeout = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          toast("บันทึก SCAN_LOG ไม่สำเร็จ (timeout)", "error");
+        }, 15000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[callbackName] = function(result) {
+          if (done) return;
+          done = true;
+          cleanup();
+
+          if (result && result.code === "SCAN_RECORDED") {
+            toast("บันทึกประวัติส่วนกลางแล้ว");
+          } else if (result && result.code === "ALREADY_SCANNED") {
+            toast("กล่องนี้ถูกบันทึกไว้แล้ว");
+          } else {
+            const message = result && result.message ? result.message : "ไม่ทราบสาเหตุ";
+            toast("บันทึก SCAN_LOG ไม่สำเร็จ: " + message, "error");
+          }
+        };
+
+        script.onerror = function() {
+          if (done) return;
+          done = true;
+          cleanup();
+          toast("เชื่อมต่อระบบบันทึก SCAN_LOG ไม่ได้", "error");
+        };
+
+        const params = new URLSearchParams({
+          mode: "scan",
+          boxNo: boxNo,
+          scannedBy: "Unknown",
+          deviceId: getScanDeviceId(),
+          callback: callbackName
+        });
+
+        script.src = SCRIPT_URL + "?" + params.toString();
+        document.body.appendChild(script);
+      }
+
+      // =====================
       // ✅ Dispatcher: ตัดสินใจว่าจะโชว์ผลลัพธ์แบบเต็มหน้า (ค้นหาด้วยมือ/จากประวัติ)
       // หรือแบบ sheet ลอยทับกล้อง (ระหว่างสแกนต่อเนื่อง)
       // =====================
       function presentResult(data, code) {
         if (data.found) {
           saveToHistory(data.boxNo, data.tray, true);
+          recordCentralScan(data.boxNo);
         } else {
           saveToHistory(code, null, false);
         }
@@ -797,8 +863,7 @@
 
       // กดสแกนกล่องต่อไป: ปิด sheet แล้วปลดล็อกให้กล้องอ่าน QR ถัดไปได้ทันที
       function resumeScanning() {
-        closeScanSheet();
-        setTimeout(() => { scanLocked = false; }, 340); // รอ animation sheet ปิดก่อนค่อยรับสแกนใหม่ กันอ่านรหัสเดิมซ้ำ
+        closeScanSheet();        setTimeout(() => { scanLocked = false; }, 340); // รอ animation sheet ปิดก่อนค่อยรับสแกนใหม่ กันอ่านรหัสเดิมซ้ำ
       }
 
       // กดย้อนกลับ: ปิด sheet + ปิดกล้อง + กลับหน้าแรก
