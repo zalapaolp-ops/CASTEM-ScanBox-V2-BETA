@@ -1,56 +1,362 @@
 [
   {
     "type": "SEA",
-    "boxNo": "S26072900106",
-    "itemCode": "10-27114-000",
-    "itemName": "CONTACT NOSE V ｺﾝﾀｸﾄﾉｰｽﾞV (HN12765)",
-    "qty": 105,
+    "boxNo": "S26120900424",
+    "itemCode": "10-04420-100",
+    "itemName": "GEAR 2.3 G 減速2.3G組立(S302950)(TS3501",
+    "qty": 35,
     "tray": 1,
-    "note": "#REF!"
+    "note": ""
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900107",
-    "itemCode": "10-27114-000",
-    "itemName": "CONTACT NOSE V ｺﾝﾀｸﾄﾉｰｽﾞV (HN12765)",
-    "qty": 54,
+    "boxNo": "S26120900425",
+    "itemCode": "10-04420-100",
+    "itemName": "GEAR 2.3 G 減速2.3G組立(S302950)(TS3501",
+    "qty": 14,
     "tray": 1,
-    "note": "#REF!"
+    "note": ""
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900108",
-    "itemCode": "10-28514-000",
-    "itemName": "KNOB ﾉﾌﾞ(QCWES1225-16S-04)",
-    "qty": 264,
+    "boxNo": "S26120900674",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
     "tray": 1,
-    "note": "#REF!"
+    "note": ""
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900109",
-    "itemCode": "10-28514-000",
-    "itemName": "KNOB ﾉﾌﾞ(QCWES1225-16S-04)",
-    "qty": 236,
+    "boxNo": "S26120900675",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
     "tray": 1,
-    "note": "#REF!"
+    "note": ""
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900268",
-    "itemCode": "10-29734-100",
-    "itemName": "PHASE ADJUSTMENT BOARD 20 位相調整板20",
-    "qty": 51,
+    "boxNo": "S26120900676",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
     "tray": 1,
-    "note": "#REF!"
+    "note": ""
   },
   {
     "type": "SEA",
-    "boxNo": "S26072900273",
-    "itemCode": "10-24196-200",
-    "itemName": "LOW HEAD KNOB 低頭ﾉﾌﾞ(QCTHL0525-10S-A2)",
-    "qty": 880,
+    "boxNo": "S26120900677",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
     "tray": 1,
-    "note": "#REF!"
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900678",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900679",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900680",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900681",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900682",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900683",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900684",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900685",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900686",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900687",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900688",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900689",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 18,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900690",
+    "itemCode": "10-26187-130",
+    "itemName": "ARM(L1-Z) (5003-500921-11) ARM(L1-Z) (5003-500921-11)",
+    "qty": 12,
+    "tray": 1,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "Box No",
+    "itemCode": "Item Code",
+    "itemName": "Item Name",
+    "qty": "QTY",
+    "tray": "Basket No",
+    "note": "Change"
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900363",
+    "itemCode": "10-04734-100",
+    "itemName": "GUIDE (2) ガイド(2)(3257627",
+    "qty": 100,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900703",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900704",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900705",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900706",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900707",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900708",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900709",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900710",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900711",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900712",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900713",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 40,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900714",
+    "itemCode": "10-07571-110",
+    "itemName": "WING 羽根",
+    "qty": 25,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900254",
+    "itemCode": "10-22662-000",
+    "itemName": "CLICK CAN 190 ｸﾘｯｸｶﾝ190 (GT5449F1)",
+    "qty": 144,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900255",
+    "itemCode": "10-22662-000",
+    "itemName": "CLICK CAN 190 ｸﾘｯｸｶﾝ190 (GT5449F1)",
+    "qty": 144,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900256",
+    "itemCode": "10-22662-000",
+    "itemName": "CLICK CAN 190 ｸﾘｯｸｶﾝ190 (GT5449F1)",
+    "qty": 144,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900257",
+    "itemCode": "10-22662-000",
+    "itemName": "CLICK CAN 190 ｸﾘｯｸｶﾝ190 (GT5449F1)",
+    "qty": 144,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900258",
+    "itemCode": "10-22662-000",
+    "itemName": "CLICK CAN 190 ｸﾘｯｸｶﾝ190 (GT5449F1)",
+    "qty": 144,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900259",
+    "itemCode": "10-22662-000",
+    "itemName": "CLICK CAN 190 ｸﾘｯｸｶﾝ190 (GT5449F1)",
+    "qty": 144,
+    "tray": 2,
+    "note": ""
+  },
+  {
+    "type": "SEA",
+    "boxNo": "S26120900260",
+    "itemCode": "10-22662-000",
+    "itemName": "CLICK CAN 190 ｸﾘｯｸｶﾝ190 (GT5449F1)",
+    "qty": 136,
+    "tray": 2,
+    "note": ""
   }
 ]
