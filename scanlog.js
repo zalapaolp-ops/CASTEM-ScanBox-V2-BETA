@@ -21,23 +21,26 @@
     return getDevice();
   }
 
-  function jsonp(params, timeoutMs) {
-    return new Promise((resolve, reject) => {
-      const cb = "slcb_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
-      const s = document.createElement("script");
-      const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, timeoutMs || 15000);
-      function cleanup() { clearTimeout(timer); delete global[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
-      global[cb] = (data) => { cleanup(); resolve(data); };
-      s.onerror = () => { cleanup(); reject(new Error("network")); };
-      const q = Object.keys(params).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
-      s.src = SCRIPT_URL + "?" + q + "&callback=" + cb;
-      document.body.appendChild(s);
-    });
+  // ใช้ fetch แบบไม่แนบคุกกี้ (credentials: "omit")
+  // มือถือที่ล็อกอิน Google หลายบัญชี ถ้าแนบคุกกี้ไปจะโดนหน้า "ไม่สามารถเปิดไฟล์ได้"
+  async function request(params, timeoutMs) {
+    const q = Object.keys(params).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs || 20000);
+    try {
+      const res = await fetch(SCRIPT_URL + "?" + q, { credentials: "omit", cache: "no-store", signal: ctrl.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    } catch (e) {
+      throw new Error(e.name === "AbortError" ? "timeout" : e.message);
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   // คำตอบจากระบบสแกนกลางต้องมี ok:true เสมอ ถ้าไม่มีแปลว่า /exec ยังเป็นโค้ดเก่า
   async function call(params) {
-    const r = await jsonp(params);
+    const r = await request(params);
     if (r && r.ok === true) return r;
     if (r && r.ok === false) throw new Error(r.error || "Apps Script error");
     throw new Error("Apps Script ที่ URL นี้ยังเป็นเวอร์ชันเก่า");
