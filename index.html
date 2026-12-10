@@ -5,16 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-  <title>หาตะกร้า | Box → Basket Finder</title>
+  <title>CASTEM SCAN | สแกนหาตะกร้า</title>
 
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0B1520">
+  <meta name="theme-color" content="#0A1547">
   <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="icon-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="หาตะกร้า">
+  <meta name="apple-mobile-web-app-title" content="CASTEM SCAN">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -27,20 +27,20 @@
        🎨 DESIGN TOKENS
        ========================================================================== */
     :root {
-      --bg-app: #f8fafc;
+      --bg-app: #f3f6fc;
       --surface: #ffffff;
       --surface-raised: #ffffff;
-      --border: #e2e8f0;
-      --border-focus: #4f46e5;
+      --border: #dde6f7;
+      --border-focus: #1656d6;
 
-      --text-main: #0f172a;
-      --text-muted: #64748b;
+      --text-main: #0a1547;
+      --text-muted: #5c6b8f;
       --text-inverse: #ffffff;
 
-      --primary: #0f172a;
-      --primary-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      --accent: #4f46e5;
-      --accent-soft: #eeecfd;
+      --primary: #0a1547;
+      --primary-gradient: linear-gradient(135deg, #1656d6 0%, #071238 100%);
+      --accent: #1656d6;
+      --accent-soft: #e6eefc;
 
       --good: #10b981;
       --good-soft: #f0fdf4;
@@ -50,33 +50,56 @@
       --radius-sm: 12px;
       --radius-md: 20px;
       --radius-lg: 28px;
-      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 8px -1px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 1px 3px 0 rgba(10, 21, 71, 0.06);
+      --shadow-md: 0 4px 20px -2px rgba(10, 21, 71, 0.08), 0 2px 8px -1px rgba(10, 21, 71, 0.05);
+      --shadow-lg: 0 20px 25px -5px rgba(10, 21, 71, 0.14), 0 10px 10px -5px rgba(10, 21, 71, 0.05);
     }
 
+    /* ✅ Dark mode: ตามระบบอัตโนมัติ (ถ้าไม่ได้กดเลือกเองใน UI ว่าอยากได้ light เสมอ) */
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-app: #080e16;
-        --surface: #111b27;
-        --surface-raised: #172434;
-        --border: #203044;
-        --border-focus: #818cf8;
+      :root:not([data-theme="light"]) {
+        --bg-app: #050912;
+        --surface: #0c1730;
+        --surface-raised: #10203f;
+        --border: #1c2c52;
+        --border-focus: #4f8bff;
 
-        --text-main: #f8fafc;
-        --text-muted: #94a3b8;
+        --text-main: #f4f7fd;
+        --text-muted: #8ea0c9;
 
         --primary: #ffffff;
-        --primary-gradient: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
-        --accent: #818cf8;
-        --accent-soft: rgba(129, 140, 248, 0.15);
+        --primary-gradient: linear-gradient(135deg, #4f8bff 0%, #1656d6 100%);
+        --accent: #4f8bff;
+        --accent-soft: rgba(79, 139, 255, 0.15);
 
         --good: #34d399;
         --good-soft: rgba(52, 211, 153, 0.1);
         --bad: #f87171;
         --bad-soft: rgba(248, 113, 113, 0.1);
-        --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
       }
+    }
+    /* ✅ Dark mode: กดเลือกเองใน UI (ไม่สนใจ system setting) */
+    :root[data-theme="dark"] {
+      --bg-app: #050912;
+      --surface: #0c1730;
+      --surface-raised: #10203f;
+      --border: #1c2c52;
+      --border-focus: #4f8bff;
+
+      --text-main: #f4f7fd;
+      --text-muted: #8ea0c9;
+
+      --primary: #ffffff;
+      --primary-gradient: linear-gradient(135deg, #4f8bff 0%, #1656d6 100%);
+      --accent: #4f8bff;
+      --accent-soft: rgba(79, 139, 255, 0.15);
+
+      --good: #34d399;
+      --good-soft: rgba(52, 211, 153, 0.1);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.1);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
     /* ==========================================================================
@@ -103,7 +126,7 @@
        👑 HEADER / TOPBAR
        ========================================================================== */
     header.topbar {
-      background: rgba(248, 250, 252, 0.8);
+      background: rgba(243, 246, 252, 0.8);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       padding: 20px 24px;
@@ -113,7 +136,7 @@
       border-bottom: 1px solid var(--border);
     }
     @media (prefers-color-scheme: dark) {
-      header.topbar { background: rgba(8, 14, 22, 0.8); }
+      header.topbar { background: rgba(5, 9, 18, 0.8); }
     }
 
     header.topbar .row1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -148,8 +171,14 @@
     .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bad); flex-shrink: 0; }
     .status-dot.ok { background: var(--good); box-shadow: 0 0 8px var(--good); }
 
-    .header-right { display: flex; align-items: center; gap: 8px; }
-    a.status-pill { text-decoration: none; color: var(--accent); }
+    .theme-toggle-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-main);
+      width: 32px; height: 32px; border-radius: 50%; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      transition: transform 0.15s ease;
+    }
+    .theme-toggle-btn:active { transform: scale(0.9); }
 
     /* ✅ จอมือถือ: หัวเว็บย่อลง กระชับขึ้น ไม่กินพื้นที่จอมากเกินไป */
     @media (max-width: 400px) {
@@ -186,7 +215,8 @@
       align-items: center;
       justify-content: center;
       font-size: 40px;
-      box-shadow: inset 0 0 20px rgba(79, 70, 229, 0.05);
+      color: var(--accent);
+      box-shadow: inset 0 0 20px rgba(180, 83, 9, 0.06);
     }
     .scan-hero h2 { font-size: 22px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.5px; }
     .scan-hero p { font-size: 14px; color: var(--text-muted); margin: 0; line-height: 1.5; }
@@ -219,8 +249,9 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
     }
     @media (prefers-color-scheme: dark) {
-      .btn-primary { color: #000; font-weight: 700; }
+      :root:not([data-theme="light"]) .btn-primary { color: #ffffff; font-weight: 700; }
     }
+    :root[data-theme="dark"] .btn-primary { color: #ffffff; font-weight: 700; }
 
     .btn-secondary {
       background: var(--surface-raised);
@@ -276,19 +307,70 @@
     }
     .cam-wrap video { width: 100%; height: 100%; object-fit: cover; }
 
+    /* ✅ จอแนวนอน/หน้าจอเตี้ย (เช่น มือถือหมุนนอน) — กันกล้องสี่เหลี่ยมจัตุรัสสูงเกินจอจนบังปุ่มกดด้านล่าง */
+    @media (max-height: 480px) and (orientation: landscape) {
+      .cam-wrap { max-width: 70vh; margin: 0 auto; }
+      main { padding-top: 12px; padding-bottom: 12px; }
+      .scan-hero { padding: 16px 24px 12px; }
+    }
+
     .cam-frame {
       position: absolute;
-      inset: 4% 4% 15% 4%;
+      inset: 3% 3% 11% 3%; /* ✅ ขยายกรอบสแกนให้คลุมพื้นที่วิดีโอมากขึ้น (เดิม 4% 4% 15% 4%) */
       border: 2px solid rgba(255, 255, 255, 0.3);
       border-radius: 24px;
       box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.6);
       pointer-events: none;
     }
-    .cam-frame::before, .cam-frame::after {
-      content: ''; position: absolute; width: 24px; height: 24px; border-color: #fff; border-style: solid; border-width: 0;
+    /* ✅ มุมเรืองแสงสีเหลือง/ทอง วางชิดขอบกรอบสแกนพอดี (ไม่มีช่องว่างจากมุม)
+       ใช้แทนไฮไลท์เหลืองปกติของไลบรารี qr-scanner ที่คำนวณตำแหน่งแยกกันเอง
+       ทำให้บางครั้งไม่ตรงกับกรอบขาวเป๊ะ ๆ — ที่นี่ครอบทั้ง 4 มุมด้วยกรอบเดียวกันเลย รับประกันว่าตรงกันเสมอ */
+    .cam-frame::before, .cam-frame::after,
+    .cam-frame .corner-tr, .cam-frame .corner-bl {
+      content: ''; position: absolute; width: 34px; height: 34px;
+      border-color: #f5c518; border-style: solid; border-width: 0;
     }
-    .cam-frame::before { top: -2px; left: -2px; border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 12px; }
-    .cam-frame::after { bottom: -2px; right: -2px; border-bottom-width: 4px; border-right-width: 4px; border-bottom-right-radius: 12px; }
+    .cam-frame::before { top: -2px; left: -2px; border-top-width: 5px; border-left-width: 5px; border-top-left-radius: 14px; }
+    .cam-frame::after { bottom: -2px; right: -2px; border-bottom-width: 5px; border-right-width: 5px; border-bottom-right-radius: 14px; }
+    .cam-frame .corner-tr { top: -2px; right: -2px; border-top-width: 5px; border-right-width: 5px; border-top-right-radius: 14px; }
+    .cam-frame .corner-bl { bottom: -2px; left: -2px; border-bottom-width: 5px; border-left-width: 5px; border-bottom-left-radius: 14px; }
+
+    /* ✅ ปิดไฮไลท์เหลืองเริ่มต้นของไลบรารี qr-scanner (ใช้กรอบมุมของเราแทนทั้งหมด กันไม่ให้มี 2 กรอบซ้อนกันแบบไม่ตรงกัน */
+    .scan-region-highlight-svg { display: none !important; }
+
+    /* ✅ ซูมมือ (manual zoom): แถบเลื่อนแนวตั้งด้านขวาของกล้อง โผล่เฉพาะกล้องที่รองรับ zoom */
+    .zoom-slider-wrap {
+      position: absolute;
+      right: 10px; top: 50%; transform: translateY(-50%);
+      display: none; /* เปิดผ่าน JS เมื่อ track รองรับ zoom */
+      flex-direction: column; align-items: center; gap: 8px;
+      z-index: 5;
+    }
+    .zoom-slider-wrap.show { display: flex; }
+    .zoom-slider-wrap .zoom-label {
+      font-size: 11px; font-weight: 700; color: #fff;
+      background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace; min-width: 34px; text-align: center;
+    }
+    .zoom-slider-wrap input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      writing-mode: vertical-lr; direction: rtl; /* เลื่อนขึ้น = ซูมเข้า */
+      width: 34px; height: 140px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 100px; outline: none; cursor: pointer;
+      touch-action: none;
+    }
+    .zoom-slider-wrap input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      border: 3px solid var(--accent);
+    }
+    .zoom-slider-wrap input[type="range"]::-moz-range-thumb {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      border: 3px solid var(--accent); cursor: pointer;
+    }
 
     .cam-hint {
       position: absolute;
@@ -342,8 +424,9 @@
     .basket-hero .num { font-size: 64px; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; letter-spacing: -2px; line-height: 1; }
     .basket-hero p { font-size: 15px; color: var(--text-muted); margin: 12px 0 0; }
 
-    /* ✅ สถานะการบันทึกสแกนกลาง (ใหม่/ซ้ำ/ออฟไลน์) + ความคืบหน้าของตะกร้า */
-    .scan-status { margin: 0; padding: 12px 24px; font-size: 14px; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+    /* ✅ สถานะการบันทึกสแกนกลาง (ใหม่/ซ้ำ/ส่งไม่สำเร็จ) */
+    a.theme-toggle-btn { text-decoration: none; }
+    .scan-status { padding: 12px 24px; font-size: 14px; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
     .scan-status.new { background: var(--good-soft); color: var(--good); }
     .scan-status.dup { background: var(--bad-soft); color: var(--bad); }
 
@@ -407,6 +490,7 @@
     .history-list::-webkit-scrollbar { width: 5px; }
     .history-list::-webkit-scrollbar-track { background: transparent; }
     .history-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
     .history-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: transform 0.15s; cursor: pointer; touch-action: manipulation; }
     .history-item:active { transform: scale(0.98); }
     .history-left { display: flex; align-items: center; gap: 12px; }
@@ -429,7 +513,7 @@
        ========================================================================== */
     .toast {
       position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: #0f172a; color: white; padding: 14px 28px; border-radius: 100px;
+      background: #0a1547; color: white; padding: 14px 28px; border-radius: 100px;
       font-size: 14px; font-weight: 600; box-shadow: var(--shadow-lg);
       opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 1000;
       max-width: 90%; text-align: center;
@@ -444,6 +528,37 @@
       padding-top: max(10px, env(safe-area-inset-top));
     }
     .offline-banner.show { transform: translateY(0); }
+
+    /* ==========================================================================
+       🔄 UPDATE BANNER — เด้งเตือนเมื่อมีเวอร์ชันใหม่ (แบบ Play Store)
+       ========================================================================== */
+    .update-banner {
+      position: fixed; left: 16px; right: 16px; bottom: 16px;
+      max-width: 448px; margin: 0 auto;
+      background: var(--primary-gradient); color: var(--text-inverse);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+      padding: 16px 18px; z-index: 3000;
+      display: flex; align-items: center; gap: 12px;
+      transform: translateY(140%); opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+    .update-banner.show { transform: translateY(0); opacity: 1; }
+    .update-banner .update-icon { font-size: 22px; flex-shrink: 0; }
+    .update-banner .update-text { flex: 1; min-width: 0; }
+    .update-banner .update-title { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
+    .update-banner .update-sub { font-size: 12px; opacity: 0.75; margin: 0; }
+    .update-banner button {
+      flex-shrink: 0; border: none; cursor: pointer; font-family: inherit;
+      font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 100px;
+      background: rgba(255,255,255,0.15); color: var(--text-inverse);
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      transition: transform 0.15s ease;
+    }
+    .update-banner button:active { transform: scale(0.95); }
+    @media (prefers-color-scheme: dark) {
+      .update-banner button { background: rgba(0,0,0,0.25); }
+    }
 
     #app { padding-bottom: env(safe-area-inset-bottom); }
     @media (min-width: 401px) {
@@ -466,12 +581,22 @@
 
   <div id="offlineBanner" class="offline-banner">📡 ขาดการเชื่อมต่ออินเทอร์เน็ต — ผลค้นหาอาจไม่เป็นปัจจุบัน</div>
 
+  <div id="updateBanner" class="update-banner" role="status" aria-live="polite">
+    <div class="update-icon">🔄</div>
+    <div class="update-text">
+      <p class="update-title">มีเวอร์ชันใหม่</p>
+      <p class="update-sub">กดเพื่ออัปเดตแอปตอนนี้</p>
+    </div>
+    <button id="btnUpdateNow" type="button">อัปเดต</button>
+  </div>
+
   <div id="app">
     <header class="topbar">
       <div class="row1">
-        <h1><span class="box-emoji">📦</span> หาตะกร้า</h1>
-        <div class="header-right">
-          <a href="progress.html" class="status-pill" aria-label="ความคืบหน้าตะกร้า">📊 ตะกร้า</a>
+        <h1><span class="box-emoji">📦</span> CASTEM <span style="color:var(--accent)">SCAN</span></h1>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a href="progress.html" class="theme-toggle-btn" aria-label="ความคืบหน้าตะกร้า" title="ความคืบหน้าตะกร้า">📊</a>
+          <button id="btnThemeToggle" type="button" class="theme-toggle-btn" aria-label="สลับธีมสี" title="สลับธีมสี">🌗</button>
           <div class="status-pill">
             <span class="status-dot" id="statusDot"></span>
             <span id="statusText">DATABASE</span>
@@ -486,13 +611,22 @@
         <div id="scanIdle" style="display: flex; flex-direction: column; gap: 20px;">
           <div class="card scan-hero">
             <div class="icon-wrap">📷</div>
-            <h2>สแกน QR BOX_NO</h2>
-            <p>ยิง QR Code หรือพิมพ์รหัสกล่องด้านล่าง<br>เพื่อค้นหาตะกร้าแบบเรียลไทม์</p>
+            <h2>สแกน QR Box_No</h2>
+            <p>ใช้กล้องสแกน QR Code หรือพิมพ์รหัสกล่องด้านล่างเพื่อค้นหา</p>
           </div>
 
           <div class="card">
             <button class="btn btn-primary" id="btnOpenCam">
-              📷 เริ่มสแกนด้วยกล้อง
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+                <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                <rect x="14" y="14" width="3" height="3" rx="1"></rect>
+                <rect x="18" y="14" width="3" height="3" rx="1"></rect>
+                <rect x="14" y="18" width="3" height="3" rx="1"></rect>
+                <rect x="18" y="18" width="3" height="3" rx="1"></rect>
+              </svg>
+              เริ่มสแกนด้วยกล้อง
             </button>
 
             <div class="divider-or">หรือ</div>
@@ -524,11 +658,18 @@
         <div id="scanCamera">
           <div class="cam-wrap">
             <video id="video" autoplay playsinline muted></video>
-            <div class="cam-frame"></div>
+            <div class="cam-frame">
+              <div class="corner-tr"></div>
+              <div class="corner-bl"></div>
+            </div>
             <div class="cam-counter" id="camCounter">✓ <span id="camCounterNum">0</span> กล่องแล้ว</div>
             <div class="cam-hint" id="camHint">จัดกรอบให้ตรง QR</div>
             <button id="btnCloseCam" class="cam-close" aria-label="ปิดกล้อง">✕</button>
             <button id="btnTorch" class="cam-close" style="right: 66px; display: none;" aria-label="เปิด/ปิดไฟฉาย">💡</button>
+            <div class="zoom-slider-wrap" id="zoomSliderWrap">
+              <span class="zoom-label" id="zoomLabel">1.0x</span>
+              <input type="range" id="zoomSlider" min="0" max="100" value="0" step="1" aria-label="ปรับซูมกล้อง">
+            </div>
           </div>
           <canvas id="canvas" style="display: none;"></canvas>
         </div>
@@ -553,14 +694,76 @@
       "use strict";
 
       // ⚠️ แก้ URL นี้ให้เป็น URL ของ Apps Script Web App ที่ Deploy ไว้จริง
-      // (ต้องตรงกับ SCRIPT_URL ใน scanlog.js ด้วย)
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3UvwvBumX3Gx4Sp3FaD5fJnB2_b_0cBGdlGr8UxnxfHuRdX5pp2bH-CrxeTJ7VBV4/exec";
 
       let qrScanner = null;
       let cameraActive = false;   // true ระหว่างที่กล้องเปิดอยู่ (ควบคุมว่าผลลัพธ์ควรขึ้นเป็น sheet หรือเต็มหน้า)
       let scanLocked = false;     // true ระหว่างที่ sheet เปิดอยู่ กันไม่ให้ยิง QR ซ้ำจนกว่าจะกด "สแกนต่อ"
+      let currentTrack = null;    // เก็บ video track ปัจจุบันไว้ ให้สไลเดอร์ซูมมือเรียก applyConstraints ได้ตรงๆ
 
       QrScanner.WORKER_PATH = "https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner-worker.min.js";
+      // ℹ️ 1.4.2 คือเวอร์ชันล่าสุดที่ publish บน npm ณ ตอนนี้ (เช็คแล้วไม่มีเวอร์ชันใหม่กว่านี้)
+
+      // =====================
+      // ✅ ข้อ 2-4: Adaptive Scanner — เช็คแรงเครื่อง (CPU cores + RAM) ครั้งเดียวตอนโหลดหน้า
+      // แล้วเลือกโปรไฟล์ FPS / ความละเอียดสแกนให้เหมาะกับเครื่อง แทนการ fix ค่าตายตัว
+      // =====================
+      function detectDeviceProfile() {
+        const cores = navigator.hardwareConcurrency || 4;       // เครื่องเก่า/ถูกมักมี core น้อย
+        const ram = navigator.deviceMemory || 4;                  // iOS Safari ไม่รองรับ -> เดาเป็นค่ากลาง
+
+        let tier;
+        if (cores <= 2 || ram <= 2) {
+          tier = "low";
+        } else if (cores >= 6 && ram >= 6) {
+          tier = "high";
+        } else {
+          tier = "mid";
+        }
+
+        const PROFILES = {
+          low:  { label: "Low-end",     fps: 8,  resolution: 220, cam: { idealW: 640,  idealH: 640,  maxW: 960,  maxH: 960  } },
+          mid:  { label: "Balanced",    fps: 15, resolution: 300, cam: { idealW: 960,  idealH: 960,  maxW: 1280, maxH: 1280 } },
+          high: { label: "Performance", fps: 25, resolution: 400, cam: { idealW: 1280, idealH: 1280, maxW: 1920, maxH: 1920 } }
+        };
+
+        const profile = PROFILES[tier];
+        console.log(`[Adaptive Scanner] cores=${cores} ram=${ram}GB(ประมาณ) → ${profile.label} (fps=${profile.fps}, res=${profile.resolution})`);
+        return profile;
+      }
+
+      const SCAN_PROFILE = detectDeviceProfile();
+
+      // ไอคอน QR แบบ SVG ใช้แทนอิโมจิ 📷 ในปุ่มที่สร้างด้วย JS (ดูเป็นมืออาชีพกว่า)
+      const ICON_QR_SMALL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px; margin-right:6px"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="3" height="3" rx="1"></rect><rect x="18" y="14" width="3" height="3" rx="1"></rect><rect x="14" y="18" width="3" height="3" rx="1"></rect><rect x="18" y="18" width="3" height="3" rx="1"></rect></svg>';
+
+      // =====================
+      // ✅ Theme toggle: auto (ตามระบบ) -> light -> dark -> auto วนไป, จำค่าไว้ใน localStorage
+      // =====================
+      const THEME_KEY = "theme_pref";
+      const THEME_ICONS = { auto: "🌗", light: "☀️", dark: "🌙" };
+
+      function applyTheme(pref) {
+        if (pref === "auto") document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", pref);
+        const btn = document.getElementById("btnThemeToggle");
+        if (btn) btn.textContent = THEME_ICONS[pref] || THEME_ICONS.auto;
+      }
+
+      (function initTheme() {
+        let pref = "auto";
+        try { pref = localStorage.getItem(THEME_KEY) || "auto"; } catch (e) { /* private mode ฯลฯ ข้ามไป ใช้ auto */ }
+        applyTheme(pref);
+      })();
+
+      document.getElementById("btnThemeToggle").addEventListener("click", function () {
+        const order = ["auto", "light", "dark"];
+        let cur = "auto";
+        try { cur = localStorage.getItem(THEME_KEY) || "auto"; } catch (e) {}
+        const next = order[(order.indexOf(cur) + 1) % order.length];
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        applyTheme(next);
+      });
 
       // =====================
       // Security: escape ข้อมูลก่อนแทรกลง innerHTML เสมอ (กัน XSS จากข้อมูลใน Sheet)
@@ -641,7 +844,11 @@
         }
       }
 
-      async function searchBox(boxNo) {
+      let isLookup = false; // true = กดดูจากประวัติ ไม่นับว่าสแกน
+      let recordSeq = 0;
+
+      async function searchBox(boxNo, lookupOnly) {
+        isLookup = !!lookupOnly;
         const trimmed = (boxNo || "").trim();
         if (!trimmed) {
           toast("กรุณาใส่ BOX_NO", "error");
@@ -679,77 +886,17 @@
         }
       }
 
-      function searchBoxViaAppsScript(boxNo, myToken) {
-        return new Promise((resolve) => {
-          if (SCRIPT_URL.indexOf("PUT_YOUR_DEPLOYMENT_ID_HERE") !== -1) {
-            toast("ยังไม่ได้ตั้งค่า SCRIPT_URL ในโค้ด", "error");
-            resolve();
-            return;
-          }
-          const callbackName = "jsonpCallback_" + Date.now() + "_" + myToken;
-          const script = document.createElement("script");
-          let done = false;
-
-          const timeout = setTimeout(() => {
-            if (!done) {
-              done = true;
-              if (myToken === searchToken) toast("เชื่อมต่อ DATABASE ไม่ได้ (timeout)", "error");
-              cleanup(); resolve();
-            }
-          }, 10000);
-
-          function cleanup() {
-            delete window[callbackName];
-            if (script.parentNode) script.parentNode.removeChild(script);
-          }
-
-          window[callbackName] = function (data) {
-            if (done) return;
-            done = true;
-            clearTimeout(timeout);
-            if (myToken === searchToken) presentResult(data, boxNo);
-            cleanup(); resolve();
-          };
-
-          script.onerror = function () {
-            if (done) return;
-            done = true;
-            clearTimeout(timeout);
-            if (myToken === searchToken) toast("เชื่อมต่อ DATABASE ไม่ได้", "error");
-            cleanup(); resolve();
-          };
-
-          script.src = SCRIPT_URL + "?boxNo=" + encodeURIComponent(boxNo) + "&callback=" + callbackName;
-          document.body.appendChild(script);
-        });
-      }
-
-      // =====================
-      // ✅ Central scan logging (ใช้ ScanLog จาก scanlog.js)
-      // บันทึกลงชีต SCAN_LIVE ร่วมกันทุกเครื่อง + บอกว่าตะกร้านี้สแกนแล้วกี่กล่อง/เหลือกี่กล่อง
-      // =====================
-      let lookupOnly = false; // true = กดดูจากประวัติ (ไม่นับว่าสแกน)
-
-      async function recordScan(boxNo) {
-        const r = await ScanLog.record(boxNo);
-        const el = document.getElementById("scanStatus");
-        if (!el) return; // sheet/หน้าผลลัพธ์ถูกปิดไปแล้ว
-        const b = r.basket
-          ? ` · ตะกร้า #${esc(r.basket.no)} สแกนแล้ว ${r.basket.scanned}/${r.basket.total} (เหลือ ${r.basket.total - r.basket.scanned})`
-          : "";
-        if (r.status === "new") {
-          el.className = "scan-status new";
-          el.innerHTML = "✓ บันทึกแล้ว" + b;
-        } else if (r.status === "duplicate") {
-          el.className = "scan-status dup";
-          el.innerHTML = `⚠️ สแกนไปแล้วโดย ${esc(r.by)} (${esc(r.at)})` + b;
-          vibrate([40, 80, 40]);
-        } else if (r.status === "queued") {
-          el.className = "scan-status";
-          el.textContent = `📡 ยังส่งไม่สำเร็จ (${r.error}) — เก็บไว้ในเครื่อง จะส่งใหม่อัตโนมัติ`;
-        } else {
-          el.className = "scan-status";
-          el.textContent = "ไม่พบกล่องนี้ในฐานข้อมูลกลาง";
+      async function searchBoxViaAppsScript(boxNo, myToken) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 10000);
+        try {
+          const res = await fetch(SCRIPT_URL + "?boxNo=" + encodeURIComponent(boxNo), { credentials: "omit", cache: "no-store", signal: ctrl.signal });
+          const data = await res.json();
+          if (myToken === searchToken) presentResult(data, boxNo);
+        } catch (e) {
+          if (myToken === searchToken) { toast("เชื่อมต่อ DATABASE ไม่ได้", "error"); scanLocked = false; }
+        } finally {
+          clearTimeout(timer);
         }
       }
 
@@ -758,9 +905,7 @@
       // หรือแบบ sheet ลอยทับกล้อง (ระหว่างสแกนต่อเนื่อง)
       // =====================
       function presentResult(data, code) {
-        const doRecord = !!data.found && !lookupOnly;
-        lookupOnly = false;
-        data.__record = doRecord;
+        data.__rid = (data.found && !isLookup) ? ++recordSeq : 0;
 
         if (data.found) {
           saveToHistory(data.boxNo, data.tray, true);
@@ -774,7 +919,27 @@
           showResult(data, code);
         }
 
-        if (doRecord) recordScan(data.boxNo);
+        if (data.__rid) recordScan(data.boxNo, data.__rid);
+      }
+
+      // =====================
+      // ✅ บันทึกสแกนกลาง (scanlog.js) + บอกว่าตะกร้านี้เหลืออีกกี่กล่อง
+      // =====================
+      async function recordScan(boxNo, rid) {
+        const r = await ScanLog.record(boxNo);
+        const b = r.basket
+          ? ` · ตะกร้า #${r.basket.no} สแกนแล้ว ${r.basket.scanned}/${r.basket.total} (เหลือ ${r.basket.total - r.basket.scanned})`
+          : "";
+        let cls = "", msg;
+        if (r.status === "new") { cls = "new"; msg = "✓ บันทึกแล้ว" + b; }
+        else if (r.status === "duplicate") { cls = "dup"; msg = `⚠️ สแกนไปแล้วโดย ${r.by} (${r.at})` + b; vibrate([40, 80, 40]); }
+        else if (r.status === "queued") { msg = `📡 ยังส่งไม่สำเร็จ (${r.error}) — เก็บไว้ในเครื่อง จะส่งใหม่อัตโนมัติ`; }
+        else { cls = "dup"; msg = "ไม่พบกล่องนี้ในฐานข้อมูลกลาง"; }
+
+        // อัปเดตเฉพาะการ์ดของกล่องนี้ ถ้าสแกนกล่องถัดไปแล้วให้เตือนด้วย toast แทน
+        const el = document.querySelector(`[data-rid="${rid}"]`);
+        if (el) { el.className = "scan-status " + cls; el.textContent = msg; }
+        else if (r.status !== "new") toast(boxNo + ": " + msg, "error");
       }
 
       // =====================
@@ -790,7 +955,7 @@
 
         result.innerHTML = data.found ? resultFoundHtml(data, {
           exitId: "again", exitLabel: "ย้อนกลับ",
-          continueId: "scanAgain", continueLabel: "📷 สแกนต่อ"
+          continueId: "scanAgain", continueLabel: ICON_QR_SMALL + "สแกนต่อ"
         }) : resultNotFoundHtml(code, {
           exitId: "again", exitLabel: "ย้อนกลับ", fullWidth: true
         });
@@ -821,7 +986,7 @@
         const content = document.getElementById("scanSheetContent");
         content.innerHTML = data.found ? resultFoundHtml(data, {
           exitId: "sheetExit", exitLabel: "ย้อนกลับ",
-          continueId: "sheetContinue", continueLabel: "📷 สแกนกล่องต่อไป"
+          continueId: "sheetContinue", continueLabel: ICON_QR_SMALL + "สแกนกล่องต่อไป"
         }) : resultNotFoundHtml(code, {
           exitId: "sheetExit", exitLabel: "ย้อนกลับ",
           continueId: "sheetContinue", continueLabel: "ลองสแกนใหม่"
@@ -883,7 +1048,7 @@
               <div class="label">TRAY</div>
               <div class="num">#${esc(data.tray)}</div>
             </div>
-            ${data.__record ? '<div class="scan-status" id="scanStatus">กำลังบันทึกการสแกน…</div>' : ''}
+            ${data.__rid ? `<div class="scan-status" id="scanStatus" data-rid="${data.__rid}">กำลังบันทึกการสแกน…</div>` : ""}
             <div class="detail-list">
               ${rowHtml("BOX_NO", data.boxNo)}
               ${rowHtml("ITEM_CODE", data.itemCode)}
@@ -925,21 +1090,30 @@
 
       // =====================
       // History (localStorage)
+      // ✅ ห่อด้วย try/catch ทั้งหมด — เบราว์เซอร์บางตัว (Safari Private Mode, บาง WebView รุ่นเก่า)
+      // จะ throw error ตอนเรียก localStorage ถ้าไม่รองรับ/ถูกปิดไว้ ไม่อยากให้พังทั้งแอปเพราะจุดนี้จุดเดียว
       // =====================
-      function saveToHistory(boxNo, tray, isFound) {
-        let history = JSON.parse(localStorage.getItem('scan_history') || '[]');
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+      function safeGetHistory() {
+        try { return JSON.parse(localStorage.getItem('scan_history') || '[]'); }
+        catch (e) { return []; }
+      }
 
-        history = history.filter(item => normalizeCode(item.boxNo) !== normalizeCode(boxNo));
-        history.unshift({ boxNo, tray: isFound ? `#${tray}` : 'ไม่พบข้อมูล', time: timeStr, success: isFound });
-        if (history.length > 20) history.pop();
-        localStorage.setItem('scan_history', JSON.stringify(history));
+      function saveToHistory(boxNo, tray, isFound) {
+        try {
+          let history = safeGetHistory();
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+
+          history = history.filter(item => normalizeCode(item.boxNo) !== normalizeCode(boxNo));
+          history.unshift({ boxNo, tray: isFound ? `#${tray}` : 'ไม่พบข้อมูล', time: timeStr, success: isFound });
+          if (history.length > 20) history.pop();
+          localStorage.setItem('scan_history', JSON.stringify(history));
+        } catch (e) { console.log('[History] บันทึกไม่ได้ (localStorage ใช้งานไม่ได้):', e); }
       }
 
       function renderHistory() {
         const listEl = document.getElementById('historyList');
-        let history = JSON.parse(localStorage.getItem('scan_history') || '[]');
+        let history = safeGetHistory();
 
         if (history.length === 0) {
           listEl.innerHTML = `<div class="history-empty"><div class="history-empty-icon">📂</div>ไม่มีประวัติการสแกนล่าสุด</div>`;
@@ -966,8 +1140,7 @@
           const trigger = () => {
             const code = el.getAttribute('data-code');
             document.getElementById('manualInput').value = code;
-            lookupOnly = true; // กดดูจากประวัติ = ค้นหาเฉยๆ ไม่นับเป็นการสแกน
-            searchBox(code);
+            searchBox(code, true); // ดูจากประวัติ ไม่นับว่าสแกน
           };
           el.addEventListener('click', trigger);
           el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); } });
@@ -975,7 +1148,7 @@
       }
 
       document.getElementById('btnClearHistory').addEventListener('click', () => {
-        localStorage.removeItem('scan_history');
+        try { localStorage.removeItem('scan_history'); } catch (e) {}
         renderHistory();
         toast("ล้างประวัติเรียบร้อยแล้ว");
       });
@@ -1019,8 +1192,8 @@
         const x = Math.round(offsetX + leftFrac * s);
         const y = Math.round(offsetY + topFrac * s);
 
-        const downScaledWidth = 400;
-        const downScaledHeight = Math.max(1, Math.round(400 * (height / width)));
+        const downScaledWidth = SCAN_PROFILE.resolution;
+        const downScaledHeight = Math.max(1, Math.round(SCAN_PROFILE.resolution * (height / width)));
 
         return { x, y, width, height, downScaledWidth, downScaledHeight };
       }
@@ -1050,11 +1223,12 @@
               highlightScanRegion: true,
               highlightCodeOutline: true,
               calculateScanRegion: calcScanRegionFromFrame,
-              maxScansPerSecond: 25
+              maxScansPerSecond: SCAN_PROFILE.fps
             }
           );
 
           await qrScanner.start();
+          await applyCameraCapabilities(video);
 
           try {
             const hasFlash = await qrScanner.hasFlash();
@@ -1071,11 +1245,113 @@
         }
       }
 
+      // =====================
+      // ✅ ข้อ 5-7: ปรับความสามารถกล้องหลังเปิดสตรีมสำเร็จ
+      // - ข้อ 5 Adaptive Camera Constraints: ขอความละเอียดแบบ ideal/max ตามโปรไฟล์เครื่อง
+      //   แทนที่จะ fix ค่าตายตัว (qr-scanner เองจะลองแค่ min:1024 -> min:768 -> ไม่ระบุ)
+      // - ข้อ 6 Autofocus: เปิด continuous focus ถ้ากล้องรองรับ
+      // - ข้อ 7 Zoom: เปิด auto/near-zoom เล็กน้อยถ้ารองรับ ช่วยอ่าน QR เล็กๆ ได้ดีขึ้น
+      // ทำแบบ best-effort ทั้งหมด — ถ้ากล้อง/เบราว์เซอร์ไม่รองรับ capability ไหนก็แค่ข้ามไปเงียบๆ
+      // =====================
+      async function applyCameraCapabilities(video) {
+        try {
+          const stream = video.srcObject;
+          if (!stream) return;
+          const track = stream.getVideoTracks()[0];
+          if (!track || typeof track.getCapabilities !== "function") return;
+
+          currentTrack = track; // เก็บไว้ให้สไลเดอร์ซูมมือเรียกใช้ต่อได้
+
+          const caps = track.getCapabilities();
+          const cam = SCAN_PROFILE.cam;
+          const constraints = { advanced: [] };
+          const basic = {};
+
+          // ข้อ 5: ความละเอียด — ideal ตามโปรไฟล์เครื่อง, max กันไม่ให้ขอสูงเกินไปจนเปลือง CPU
+          if (caps.width) {
+            basic.width = { ideal: cam.idealW, max: Math.min(cam.maxW, caps.width.max || cam.maxW) };
+          }
+          if (caps.height) {
+            basic.height = { ideal: cam.idealH, max: Math.min(cam.maxH, caps.height.max || cam.maxH) };
+          }
+
+          // ข้อ 6: Autofocus แบบต่อเนื่อง
+          if (caps.focusMode && caps.focusMode.includes("continuous")) {
+            constraints.advanced.push({ focusMode: "continuous" });
+          }
+
+          // ข้อ 7: Zoom — ตั้งค่าเริ่มต้นให้ซูมเข้าเล็กน้อยจากค่าต่ำสุด (auto) ช่วยให้ QR เล็กๆ/ไกลๆ เต็มเฟรมมากขึ้น
+          // ผู้ใช้ยังปรับเองต่อได้อีกทีผ่านสไลเดอร์ (ดู setupZoomSlider ด้านล่าง)
+          let mildZoom = null;
+          if (caps.zoom && typeof caps.zoom.min === "number" && typeof caps.zoom.max === "number") {
+            const zoomRange = caps.zoom.max - caps.zoom.min;
+            mildZoom = caps.zoom.min + zoomRange * 0.15; // ซูมเบาๆ 15% ของช่วงที่มี ไม่มากจนหลุดโฟกัส
+            constraints.advanced.push({ zoom: mildZoom });
+          }
+
+          if (Object.keys(basic).length) Object.assign(constraints, basic);
+          if (Object.keys(basic).length || constraints.advanced.length) {
+            await track.applyConstraints(constraints);
+          }
+
+          // เปิดใช้งานสไลเดอร์ซูมมือ ถ้ากล้องรองรับ zoom
+          if (caps.zoom && typeof caps.zoom.min === "number" && typeof caps.zoom.max === "number") {
+            setupZoomSlider(track, caps.zoom, mildZoom);
+          } else {
+            document.getElementById("zoomSliderWrap").classList.remove("show");
+          }
+        } catch (e) {
+          console.log("[Camera Capabilities] ปรับไม่สำเร็จบางส่วน (ไม่เป็นไร ใช้ค่า default แทน):", e);
+        }
+      }
+
+      // =====================
+      // ✅ ซูมมือ: ผู้ใช้ลากสไลเดอร์เพื่อสั่งซูมกล้องเองได้ทุกเมื่อ
+      // - ตั้งช่วง min/max/step ตาม capability จริงของกล้องเครื่องนั้นๆ
+      // - ค่าเริ่มต้นของแท่งเลื่อน = ค่าออโต้ซูมที่ตั้งไว้ก่อนหน้า (mildZoom) ให้ต่อเนื่องกัน ไม่กระตุก
+      // - ระหว่างลาก เรียก track.applyConstraints({advanced:[{zoom}]}) แบบสด (real-time)
+      // =====================
+      function setupZoomSlider(track, zoomCaps, initialZoom) {
+        const wrap = document.getElementById("zoomSliderWrap");
+        const slider = document.getElementById("zoomSlider");
+        const label = document.getElementById("zoomLabel");
+
+        const min = zoomCaps.min;
+        const max = zoomCaps.max;
+        const step = zoomCaps.step && zoomCaps.step > 0 ? zoomCaps.step : (max - min) / 100;
+        const startValue = typeof initialZoom === "number" ? initialZoom : min;
+
+        slider.min = min;
+        slider.max = max;
+        slider.step = step;
+        slider.value = startValue;
+        // แสดงเป็น "เท่าตัวจาก min" ให้เข้าใจง่าย เช่น min=1 -> 1.0x
+        label.textContent = (startValue / min).toFixed(1) + "x";
+
+        wrap.classList.add("show");
+
+        // ลบ listener เก่า (กันซ้อนตอนเปิดกล้องใหม่หลายรอบ) ด้วยการ clone element
+        const freshSlider = slider.cloneNode(true);
+        slider.parentNode.replaceChild(freshSlider, slider);
+        freshSlider.value = startValue;
+
+        freshSlider.addEventListener("input", (e) => {
+          const zoomVal = parseFloat(e.target.value);
+          label.textContent = (zoomVal / min).toFixed(1) + "x";
+          if (currentTrack) {
+            currentTrack.applyConstraints({ advanced: [{ zoom: zoomVal }] })
+              .catch(err => console.log("[Zoom] ปรับไม่สำเร็จ:", err));
+          }
+        });
+      }
+
       function stopCamera() {
         cameraActive = false;
         scanLocked = false;
         if (qrScanner) { qrScanner.stop(); qrScanner.destroy(); qrScanner = null; }
+        currentTrack = null;
         document.getElementById("btnTorch").style.display = "none";
+        document.getElementById("zoomSliderWrap").classList.remove("show");
       }
 
       function toggleTorch() {
@@ -1109,9 +1385,60 @@
   </script>
 
   <script>
+    // =====================
+    // ✅ อัปเดตแอปแบบ Play Store: ตรวจเวอร์ชันใหม่ -> เด้ง banner -> กด "อัปเดต" -> รีเฟรชอัตโนมัติ
+    // =====================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function (err) {
+        navigator.serviceWorker.register('sw.js').then(function (registration) {
+
+          const banner = document.getElementById('updateBanner');
+          const btnUpdate = document.getElementById('btnUpdateNow');
+          let waitingWorker = null;
+
+          function showUpdateBanner(worker) {
+            waitingWorker = worker;
+            banner.classList.add('show');
+          }
+
+          // กรณี Service Worker เวอร์ชันใหม่ "ติดตั้งเสร็จ" แต่รอเวอร์ชันเก่าเลิกใช้งานอยู่ (waiting state)
+          if (registration.waiting && registration.active) {
+            showUpdateBanner(registration.waiting);
+          }
+
+          // กรณีเจอเวอร์ชันใหม่ระหว่างที่หน้าเปิดอยู่ (เช็ค sw.js ใหม่แล้วต่างจากเดิม)
+          registration.addEventListener('updatefound', function () {
+            const newWorker = registration.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', function () {
+              // 'installed' + มี controller อยู่แล้ว = อัปเดตจากเวอร์ชันเก่า (ไม่ใช่ติดตั้งครั้งแรก)
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner(newWorker);
+              }
+            });
+          });
+
+          btnUpdate.addEventListener('click', function () {
+            if (!waitingWorker) return;
+            btnUpdate.disabled = true;
+            btnUpdate.textContent = 'กำลังอัปเดต…';
+            waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+          });
+
+          // เมื่อ Service Worker ใหม่เข้าควบคุมหน้าเว็บสำเร็จ -> รีโหลดหน้าเพื่อใช้โค้ดเวอร์ชันใหม่
+          let refreshed = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (refreshed) return;
+            refreshed = true;
+            window.location.reload();
+          });
+
+          // เผื่อกรณีเปิดแอปทิ้งไว้นาน (เช่นสแกนของในโกดัง) -> เช็คอัปเดตเองทุกครั้งที่กลับมาที่แท็บ
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') registration.update();
+          });
+
+        }).catch(function (err) {
           console.log('SW register failed:', err);
         });
       });
