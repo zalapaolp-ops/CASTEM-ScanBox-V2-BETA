@@ -1,11 +1,13 @@
 // ✅ Service Worker: ทำให้แอปติดตั้งได้ (Install) จริง ไม่ใช่แค่ "เพิ่มไปยังหน้าจอโฮม"
 // Cache-first สำหรับไฟล์หลักของแอป, ปล่อยผ่านเสมอสำหรับ database.json / Apps Script (ต้องข้อมูลสดใหม่)
 
-const CACHE_NAME = "box-finder-v1";
+const CACHE_NAME = "box-finder-v2";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./progress.html",
+  "./scanlog.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",

@@ -20,6 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js"></script>
+  <script src="scanlog.js"></script>
 
   <style>
     /* ==========================================================================
@@ -146,6 +147,9 @@
     }
     .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bad); flex-shrink: 0; }
     .status-dot.ok { background: var(--good); box-shadow: 0 0 8px var(--good); }
+
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    a.status-pill { text-decoration: none; color: var(--accent); }
 
     /* ✅ จอมือถือ: หัวเว็บย่อลง กระชับขึ้น ไม่กินพื้นที่จอมากเกินไป */
     @media (max-width: 400px) {
@@ -338,6 +342,11 @@
     .basket-hero .num { font-size: 64px; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; letter-spacing: -2px; line-height: 1; }
     .basket-hero p { font-size: 15px; color: var(--text-muted); margin: 12px 0 0; }
 
+    /* ✅ สถานะการบันทึกสแกนกลาง (ใหม่/ซ้ำ/ออฟไลน์) + ความคืบหน้าของตะกร้า */
+    .scan-status { margin: 0; padding: 12px 24px; font-size: 14px; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+    .scan-status.new { background: var(--good-soft); color: var(--good); }
+    .scan-status.dup { background: var(--bad-soft); color: var(--bad); }
+
     .detail-list { padding: 12px 24px; background: var(--surface); }
     .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .detail-row:last-child { border-bottom: none; }
@@ -461,9 +470,12 @@
     <header class="topbar">
       <div class="row1">
         <h1><span class="box-emoji">📦</span> หาตะกร้า</h1>
-        <div class="status-pill">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="statusText">DATABASE</span>
+        <div class="header-right">
+          <a href="progress.html" class="status-pill" aria-label="ความคืบหน้าตะกร้า">📊 ตะกร้า</a>
+          <div class="status-pill">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">DATABASE</span>
+          </div>
         </div>
       </div>
     </header>
@@ -541,6 +553,7 @@
       "use strict";
 
       // ⚠️ แก้ URL นี้ให้เป็น URL ของ Apps Script Web App ที่ Deploy ไว้จริง
+      // (ต้องตรงกับ SCRIPT_URL ใน scanlog.js ด้วย)
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3UvwvBumX3Gx4Sp3FaD5fJnB2_b_0cBGdlGr8UxnxfHuRdX5pp2bH-CrxeTJ7VBV4/exec";
 
       let qrScanner = null;
@@ -712,69 +725,32 @@
       }
 
       // =====================
-      // Central scan logging (Google Apps Script JSONP)
+      // ✅ Central scan logging (ใช้ ScanLog จาก scanlog.js)
+      // บันทึกลงชีต SCAN_LIVE ร่วมกันทุกเครื่อง + บอกว่าตะกร้านี้สแกนแล้วกี่กล่อง/เหลือกี่กล่อง
       // =====================
-      function getScanDeviceId() {
-        let id = localStorage.getItem("castem_scan_device_id");
-        if (!id) {
-          id = "DEVICE-" + Date.now().toString(36).toUpperCase() + "-" +
-            Math.random().toString(36).slice(2, 8).toUpperCase();
-          localStorage.setItem("castem_scan_device_id", id);
+      let lookupOnly = false; // true = กดดูจากประวัติ (ไม่นับว่าสแกน)
+
+      async function recordScan(boxNo) {
+        const r = await ScanLog.record(boxNo);
+        const el = document.getElementById("scanStatus");
+        if (!el) return; // sheet/หน้าผลลัพธ์ถูกปิดไปแล้ว
+        const b = r.basket
+          ? ` · ตะกร้า #${esc(r.basket.no)} สแกนแล้ว ${r.basket.scanned}/${r.basket.total} (เหลือ ${r.basket.total - r.basket.scanned})`
+          : "";
+        if (r.status === "new") {
+          el.className = "scan-status new";
+          el.innerHTML = "✓ บันทึกแล้ว" + b;
+        } else if (r.status === "duplicate") {
+          el.className = "scan-status dup";
+          el.innerHTML = `⚠️ สแกนไปแล้วโดย ${esc(r.by)} (${esc(r.at)})` + b;
+          vibrate([40, 80, 40]);
+        } else if (r.status === "queued") {
+          el.className = "scan-status";
+          el.textContent = "📡 ออฟไลน์ — เก็บไว้ในเครื่อง จะส่งอัตโนมัติเมื่อมีเน็ต";
+        } else {
+          el.className = "scan-status";
+          el.textContent = "ไม่พบกล่องนี้ในฐานข้อมูลกลาง";
         }
-        return id;
-      }
-
-      function recordCentralScan(boxNo) {
-        const callbackName = "scanLogCallback_" + Date.now() + "_" +
-          Math.random().toString(36).slice(2, 8);
-        const script = document.createElement("script");
-        let done = false;
-
-        const timeout = setTimeout(() => {
-          if (done) return;
-          done = true;
-          cleanup();
-          toast("บันทึก SCAN_LOG ไม่สำเร็จ (timeout)", "error");
-        }, 15000);
-
-        function cleanup() {
-          clearTimeout(timeout);
-          delete window[callbackName];
-          if (script.parentNode) script.parentNode.removeChild(script);
-        }
-
-        window[callbackName] = function(result) {
-          if (done) return;
-          done = true;
-          cleanup();
-
-          if (result && result.code === "SCAN_RECORDED") {
-            toast("บันทึกประวัติส่วนกลางแล้ว");
-          } else if (result && result.code === "ALREADY_SCANNED") {
-            toast("กล่องนี้ถูกบันทึกไว้แล้ว");
-          } else {
-            const message = result && result.message ? result.message : "ไม่ทราบสาเหตุ";
-            toast("บันทึก SCAN_LOG ไม่สำเร็จ: " + message, "error");
-          }
-        };
-
-        script.onerror = function() {
-          if (done) return;
-          done = true;
-          cleanup();
-          toast("เชื่อมต่อระบบบันทึก SCAN_LOG ไม่ได้", "error");
-        };
-
-        const params = new URLSearchParams({
-          mode: "scan",
-          boxNo: boxNo,
-          scannedBy: "Unknown",
-          deviceId: getScanDeviceId(),
-          callback: callbackName
-        });
-
-        script.src = SCRIPT_URL + "?" + params.toString();
-        document.body.appendChild(script);
       }
 
       // =====================
@@ -782,9 +758,12 @@
       // หรือแบบ sheet ลอยทับกล้อง (ระหว่างสแกนต่อเนื่อง)
       // =====================
       function presentResult(data, code) {
+        const doRecord = !!data.found && !lookupOnly;
+        lookupOnly = false;
+        data.__record = doRecord;
+
         if (data.found) {
           saveToHistory(data.boxNo, data.tray, true);
-          recordCentralScan(data.boxNo);
         } else {
           saveToHistory(code, null, false);
         }
@@ -794,6 +773,8 @@
         } else {
           showResult(data, code);
         }
+
+        if (doRecord) recordScan(data.boxNo);
       }
 
       // =====================
@@ -863,7 +844,8 @@
 
       // กดสแกนกล่องต่อไป: ปิด sheet แล้วปลดล็อกให้กล้องอ่าน QR ถัดไปได้ทันที
       function resumeScanning() {
-        closeScanSheet();        setTimeout(() => { scanLocked = false; }, 340); // รอ animation sheet ปิดก่อนค่อยรับสแกนใหม่ กันอ่านรหัสเดิมซ้ำ
+        closeScanSheet();
+        setTimeout(() => { scanLocked = false; }, 340); // รอ animation sheet ปิดก่อนค่อยรับสแกนใหม่ กันอ่านรหัสเดิมซ้ำ
       }
 
       // กดย้อนกลับ: ปิด sheet + ปิดกล้อง + กลับหน้าแรก
@@ -901,6 +883,7 @@
               <div class="label">TRAY</div>
               <div class="num">#${esc(data.tray)}</div>
             </div>
+            ${data.__record ? '<div class="scan-status" id="scanStatus">กำลังบันทึกการสแกน…</div>' : ''}
             <div class="detail-list">
               ${rowHtml("BOX_NO", data.boxNo)}
               ${rowHtml("ITEM_CODE", data.itemCode)}
@@ -983,6 +966,7 @@
           const trigger = () => {
             const code = el.getAttribute('data-code');
             document.getElementById('manualInput').value = code;
+            lookupOnly = true; // กดดูจากประวัติ = ค้นหาเฉยๆ ไม่นับเป็นการสแกน
             searchBox(code);
           };
           el.addEventListener('click', trigger);

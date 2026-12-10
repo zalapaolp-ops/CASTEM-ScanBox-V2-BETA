@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ความคืบหน้าตะกร้า | CASTEM SCAN</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-32.png">
+  <meta name="theme-color" content="#0B1520">
+  <style>
+    :root {
+      --bg-app:#f3f6fc; --surface:#fff; --border:#dde6f7; --text-main:#0a1547; --text-muted:#5c6b8f;
+      --accent:#1656d6; --accent-soft:#e6eefc; --good:#10b981; --good-soft:#f0fdf4; --bad:#ef4444; --warn:#f59e0b;
+      --radius-md:20px; --radius-sm:12px; --shadow-md:0 4px 20px -2px rgba(10,21,71,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-app:#050912; --surface:#0c1730; --border:#1c2c52; --text-main:#f4f7fd; --text-muted:#8ea0c9;
+        --accent:#4f8bff; --accent-soft:rgba(79,139,255,.15); --good:#34d399; --good-soft:rgba(52,211,153,.1); --bad:#f87171;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg-app:#050912; --surface:#0c1730; --border:#1c2c52; --text-main:#f4f7fd; --text-muted:#8ea0c9;
+      --accent:#4f8bff; --accent-soft:rgba(79,139,255,.15); --good:#34d399; --good-soft:rgba(52,211,153,.1); --bad:#f87171;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin:0; background:var(--bg-app); color:var(--text-main); font-family:-apple-system,"Sarabun","Noto Sans Thai",system-ui,sans-serif; padding-bottom:env(safe-area-inset-bottom); }
+    .wrap { max-width:560px; margin:0 auto; padding:0 16px 40px; }
+    header { position:sticky; top:0; z-index:5; background:var(--bg-app); padding:calc(env(safe-area-inset-top) + 12px) 0 10px; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    h1 { font-size:18px; margin:0; }
+    .btn { border:1px solid var(--border); background:var(--surface); color:var(--text-main); border-radius:var(--radius-sm); padding:8px 12px; font:inherit; font-size:13px; font-weight:600; text-decoration:none; cursor:pointer; }
+    .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .total { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; margin-top:6px; box-shadow:var(--shadow-md); }
+    .total .big { font-size:30px; font-weight:800; }
+    .total .big small { font-size:15px; font-weight:600; color:var(--text-muted); }
+    .bar { height:10px; background:var(--accent-soft); border-radius:99px; overflow:hidden; margin-top:10px; }
+    .bar > i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .4s; }
+    .bar.done > i { background:var(--good); }
+    .meta { display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-top:8px; }
+    .tools { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }
+    .tools input { flex:1; min-width:120px; border:1px solid var(--border); background:var(--surface); color:var(--text-main); border-radius:var(--radius-sm); padding:10px 12px; font:inherit; font-size:14px; }
+    .chips { display:flex; gap:6px; }
+    .chip { border:1px solid var(--border); background:var(--surface); color:var(--text-muted); border-radius:99px; padding:7px 12px; font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+    .chip.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .basket { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); margin-bottom:10px; overflow:hidden; }
+    .basket.done { border-color:var(--good); }
+    .b-head { display:flex; align-items:center; gap:12px; padding:14px 16px; cursor:pointer; }
+    .b-no { min-width:56px; font-size:22px; font-weight:800; }
+    .b-mid { flex:1; min-width:0; }
+    .b-left { text-align:right; line-height:1.1; }
+    .b-left b { font-size:24px; }
+    .b-left span { display:block; font-size:11px; color:var(--text-muted); }
+    .basket.done .b-left b { color:var(--good); }
+    .b-count { font-size:12px; color:var(--text-muted); margin-bottom:6px; }
+    .boxes { display:none; border-top:1px solid var(--border); padding:4px 16px 10px; }
+    .basket.open .boxes { display:block; }
+    .box { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--border); font-size:13px; }
+    .box:last-child { border-bottom:none; }
+    .box .id { font-weight:700; word-break:break-all; }
+    .box .sub { font-size:11px; color:var(--text-muted); }
+    .tag { font-size:11px; font-weight:700; padding:3px 8px; border-radius:99px; white-space:nowrap; }
+    .tag.no { background:var(--accent-soft); color:var(--accent); }
+    .tag.yes { background:var(--good-soft); color:var(--good); }
+    .undo { border:none; background:none; color:var(--bad); font:inherit; font-size:11px; cursor:pointer; padding:2px 4px; }
+    .empty, .err { text-align:center; color:var(--text-muted); padding:30px 0; font-size:14px; }
+    .err { color:var(--bad); }
+    .live { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--good); margin-right:6px; }
+    .live.off { background:var(--bad); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="row">
+      <h1>📊 ความคืบหน้าตะกร้า</h1>
+      <div class="row">
+        <button class="btn" id="btnDevice" type="button">📱 <span id="deviceName"></span></button>
+        <a class="btn primary" href="index.html">สแกน</a>
+      </div>
+    </div>
+    <div class="total">
+      <div class="big"><span id="sumScanned">–</span> <small>/ <span id="sumTotal">–</span> กล่อง</small></div>
+      <div class="bar" id="sumBar"><i style="width:0%"></i></div>
+      <div class="meta"><span><span class="live off" id="liveDot"></span><span id="liveText">กำลังโหลด…</span></span><span id="sumLeft"></span></div>
+    </div>
+  </header>
+
+  <div class="tools">
+    <input id="q" type="search" inputmode="search" placeholder="ค้นหาเลขตะกร้า / BOX_NO">
+    <div class="chips">
+      <button class="chip on" data-f="todo" type="button">ยังไม่ครบ</button>
+      <button class="chip" data-f="done" type="button">ครบแล้ว</button>
+      <button class="chip" data-f="all" type="button">ทั้งหมด</button>
+    </div>
+  </div>
+
+  <div id="list"><div class="empty">กำลังโหลดข้อมูล…</div></div>
+</div>
+
+<script src="scanlog.js"></script>
+<script>
+(function () {
+  "use strict";
+  const POLL_MS = 8000;
+  let data = null, ver = "", filter = "todo", query = "";
+  const openSet = new Set();   // ตะกร้าที่กางอยู่ (กันหุบเองตอน refresh)
+
+  const $ = id => document.getElementById(id);
+  const MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => MAP[c]);
+
+  $("deviceName").textContent = ScanLog.getDevice();
+  $("btnDevice").addEventListener("click", () => {
+    const n = prompt("ตั้งชื่อเครื่องนี้ (จะแสดงว่าใครสแกน)", ScanLog.getDevice());
+    if (n !== null) { $("deviceName").textContent = ScanLog.setDevice(n); }
+  });
+
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    filter = c.dataset.f;
+    document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+    render();
+  }));
+  $("q").addEventListener("input", e => { query = e.target.value.trim().toUpperCase(); render(); });
+
+  function setLive(ok, text) {
+    $("liveDot").classList.toggle("off", !ok);
+    $("liveText").textContent = text;
+  }
+
+  async function load(force) {
+    try {
+      const r = await ScanLog.progress(force ? "" : ver);
+      if (!r || r.ok === false) throw new Error((r && r.error) || "bad response");
+      if (!r.unchanged) { data = r; ver = r.ver; render(); }
+      setLive(true, "อัปเดตล่าสุด " + new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    } catch (e) {
+      setLive(false, "เชื่อมต่อไม่ได้ — ลองใหม่อัตโนมัติ");
+      if (!data) $("list").innerHTML = '<div class="err">โหลดข้อมูลไม่สำเร็จ</div>';
+    }
+  }
+
+  function render() {
+    if (!data) return;
+    const pct = data.total ? Math.round(data.scanned * 100 / data.total) : 0;
+    $("sumScanned").textContent = data.scanned;
+    $("sumTotal").textContent = data.total;
+    $("sumBar").classList.toggle("done", data.total > 0 && data.scanned >= data.total);
+    $("sumBar").firstElementChild.style.width = pct + "%";
+    $("sumLeft").textContent = "เหลือ " + (data.total - data.scanned) + " กล่อง · " + pct + "%";
+
+    const list = data.baskets.filter(b => {
+      const done = b.scanned >= b.total;
+      if (filter === "todo" && done) return false;
+      if (filter === "done" && !done) return false;
+      if (!query) return true;
+      return b.no.toUpperCase().includes(query) || b.boxes.some(x => String(x.b).toUpperCase().includes(query));
+    });
+
+    if (!list.length) { $("list").innerHTML = '<div class="empty">ไม่มีรายการ</div>'; return; }
+
+    $("list").innerHTML = list.map(b => {
+      const left = b.total - b.scanned, done = left <= 0;
+      const p = b.total ? Math.round(b.scanned * 100 / b.total) : 0;
+      const boxes = b.boxes.slice().sort((a, c) => a.s - c.s)   // ที่ยังไม่สแกนขึ้นก่อน
+        .map(x => `
+          <div class="box">
+            <div><div class="id">${esc(x.b)}</div><div class="sub">${esc(x.c)}${x.q !== "" ? " · " + esc(x.q) + " pcs" : ""}${x.s ? " · " + esc(x.by) + " " + esc(x.at) : ""}</div></div>
+            <div>${x.s ? '<span class="tag yes">สแกนแล้ว</span><button class="undo" data-undo="' + esc(x.b) + '" type="button">ยกเลิก</button>' : '<span class="tag no">ยังไม่สแกน</span>'}</div>
+          </div>`).join("");
+      return `
+        <div class="basket ${done ? "done" : ""} ${openSet.has(b.no) ? "open" : ""}" data-no="${esc(b.no)}">
+          <div class="b-head">
+            <div class="b-no">#${esc(b.no)}</div>
+            <div class="b-mid">
+              <div class="b-count">สแกนแล้ว ${b.scanned} / ${b.total} กล่อง</div>
+              <div class="bar ${done ? "done" : ""}"><i style="width:${p}%"></i></div>
+            </div>
+            <div class="b-left"><b>${done ? "✓" : left}</b><span>${done ? "ครบแล้ว" : "กล่องเหลือ"}</span></div>
+          </div>
+          <div class="boxes">${boxes}</div>
+        </div>`;
+    }).join("");
+  }
+
+  $("list").addEventListener("click", async e => {
+    const u = e.target.closest("[data-undo]");
+    if (u) {
+      const box = u.dataset.undo;
+      if (!confirm("ยกเลิกการสแกนกล่อง " + box + " ?")) return;
+      try { await ScanLog.undo(box); await load(true); } catch (err) { alert("ยกเลิกไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+      return;
+    }
+    const head = e.target.closest(".b-head");
+    if (head) {
+      const el = head.parentElement, no = el.dataset.no;
+      el.classList.toggle("open");
+      el.classList.contains("open") ? openSet.add(no) : openSet.delete(no);
+    }
+  });
+
+  load(true);
+  setInterval(() => { if (document.visibilityState === "visible") load(false); }, POLL_MS);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(false); });
+})();
+</script>
+</body>
+</html>
