@@ -35,6 +35,14 @@
     });
   }
 
+  // คำตอบจากระบบสแกนกลางต้องมี ok:true เสมอ ถ้าไม่มีแปลว่า /exec ยังเป็นโค้ดเก่า
+  async function call(params) {
+    const r = await jsonp(params);
+    if (r && r.ok === true) return r;
+    if (r && r.ok === false) throw new Error(r.error || "Apps Script error");
+    throw new Error("Apps Script ที่ URL นี้ยังเป็นเวอร์ชันเก่า");
+  }
+
   // ---- คิวสแกนที่ส่งไม่สำเร็จ (เน็ตหลุดในโกดัง) จะส่งซ้ำให้เองเมื่อกลับมาออนไลน์ ----
   let flushing = false;
   async function flushPending() {
@@ -45,8 +53,7 @@
       while (q.length) {
         const item = q[0];
         try {
-          const r = await jsonp({ action: "scan", boxNo: item.boxNo, device: item.device, t: item.t });
-          if (!r || r.ok === false) break;
+          await call({ action: "scan", boxNo: item.boxNo, device: item.device, t: item.t });
         } catch (e) { break; }
         q.shift();
         lsSet(PENDING_KEY, q);
@@ -58,19 +65,18 @@
   async function record(boxNo) {
     const item = { boxNo: boxNo, device: getDevice(), t: Date.now() };
     try {
-      const r = await jsonp({ action: "scan", boxNo: item.boxNo, device: item.device, t: item.t });
-      if (!r || r.ok === false) throw new Error((r && r.error) || "bad response");
+      const r = await call({ action: "scan", boxNo: item.boxNo, device: item.device, t: item.t });
       flushPending();
       return r;
     } catch (e) {
       const q = lsGet(PENDING_KEY, []);
       if (!q.some(x => x.boxNo === item.boxNo)) { q.push(item); lsSet(PENDING_KEY, q); }
-      return { status: "queued" };
+      return { status: "queued", error: e.message };
     }
   }
 
-  function undo(boxNo) { return jsonp({ action: "undo", boxNo: boxNo }); }
-  function progress(ver) { return jsonp({ action: "progress", ver: ver || "" }); }
+  function undo(boxNo) { return call({ action: "undo", boxNo: boxNo }); }
+  function progress(ver) { return call({ action: "progress", ver: ver || "" }); }
   function pendingCount() { return lsGet(PENDING_KEY, []).length; }
 
   global.addEventListener("online", flushPending);

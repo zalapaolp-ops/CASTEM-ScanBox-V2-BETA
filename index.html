@@ -746,7 +746,7 @@
           vibrate([40, 80, 40]);
         } else if (r.status === "queued") {
           el.className = "scan-status";
-          el.textContent = "📡 ออฟไลน์ — เก็บไว้ในเครื่อง จะส่งอัตโนมัติเมื่อมีเน็ต";
+          el.textContent = `📡 ยังส่งไม่สำเร็จ (${r.error}) — เก็บไว้ในเครื่อง จะส่งใหม่อัตโนมัติ`;
         } else {
           el.className = "scan-status";
           el.textContent = "ไม่พบกล่องนี้ในฐานข้อมูลกลาง";
